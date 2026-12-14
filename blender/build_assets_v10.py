@@ -95,7 +95,7 @@ def import_prop(key,label,xy,z,size,axis=0,rotation=(0,0,0),animated=False):
         scene.frame_set(scene.frame_start)
     root.rotation_euler=rotation
     lo,hi=bounds(meshes)
-    span=(hi-lo)[axis]
+    span=max((hi-lo).x,(hi-lo).y) if axis=='horizontal' else (hi-lo)[axis]
     if span<1e-7: raise RuntimeError('Invalid size: '+label)
     root.scale=(size/span,)*3
     lo,hi=bounds(meshes)
@@ -154,7 +154,7 @@ hide('game controller','controller button')
 import_prop('headphones','Steampunk headphones',(2.15,.35),.832,.42,axis=2)
 hide('headphone stand base','headphone stand stem','headphone arch','headphone ear cup','headphone cushion')
 import_prop('mug','Coffee mug',(-1.27,.37),.832,.11,axis=2)
-mouse,mouse_meshes=import_prop('mouse','Wireless mouse rat',(-1.53,.02),.837,.26,axis=0,animated=True)
+mouse,mouse_meshes=import_prop('mouse','Wireless mouse rat',(-1.53,.25),.832,.26,axis='horizontal',animated=True)
 hide('wireless mouse')
 # Keep Gaming as a reusable character action; do not disturb the V9 typing NLA.
 root=bpy.data.objects['V8 player movement root']
