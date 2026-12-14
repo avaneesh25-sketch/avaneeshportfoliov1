@@ -160,21 +160,27 @@ center=average(mid) if mid else (lo+hi)/2
 chair_target=hip-heading*.045
 chair.location+=Vector((chair_target.x-center.x,chair_target.y-center.y,0))
 bpy.context.view_layer.update()
-# Disable the legacy viewmodel collections and rig hierarchy completely.
-for c in bpy.data.collections:
+# Snapshot names before changing visibility: hiding objects can invalidate
+# the collection/view-layer iterators in Blender 5.x.
+legacy_names=set()
+for c in list(bpy.data.collections):
     if c.name in ('V6 ANATOMICAL HANDS','V5 FIRST PERSON PROTOTYPE'):
-        for o in c.all_objects:
-            if o.type!='CAMERA':
-                o.hide_render=True
-                o.hide_viewport=True
-                o.hide_set(True)
+        legacy_names.update(o.name for o in list(c.all_objects) if o is not None and o.type!='CAMERA')
 for name in ('basicRig','basicRig:Body','V6 anatomical viewmodel'):
     o=bpy.data.objects.get(name)
-    if o:
-        for child in [o]+list(o.children_recursive):
-            child.hide_render=True
-            child.hide_viewport=True
-            child.hide_set(True)
+    if o is not None:
+        legacy_names.update(child.name for child in [o]+list(o.children_recursive) if child is not None and child.type!='CAMERA')
+player_names={o.name for o in [root]+list(root.children_recursive) if o is not None}
+hidden=0
+for name in sorted(legacy_names-player_names):
+    o=bpy.data.objects.get(name)
+    if o is None or o.type=='CAMERA':
+        continue
+    o.hide_render=True
+    o.hide_viewport=True
+    hidden+=1
+bpy.context.view_layer.update()
+print('Legacy viewmodel objects hidden:',hidden)
 print('Typing wrist height minus keyboard top (m):',round(((posed('LeftHand')+posed('RightHand'))/2).z-keys.z,3))
 print('V11 keyboard center:',tuple(round(x,3) for x in keys))
 print('V11 typing wrist midpoint:',tuple(round(x,3) for x in (posed('LeftHand')+posed('RightHand'))/2))
