@@ -15,9 +15,24 @@ from pathlib import Path
 from mathutils import Vector
 
 random.seed(14)
-ROOT = Path(__file__).resolve().parent if '__file__' in globals() else Path(bpy.path.abspath('//'))
+# Blender's Text Editor can supply a synthetic __file__ (including a .blend
+# filename as a directory). Use only a real, existing source script path.
+def find_script_root():
+    candidates = []
+    if '__file__' in globals():
+        candidates.append(Path(__file__))
+    for text in bpy.data.texts:
+        if text.filepath and text.name.startswith('build_studio_v4.py'):
+            candidates.append(Path(bpy.path.abspath(text.filepath)))
+    candidates.append(Path.home() / 'avaneeshportfoliov1' / 'blender' / 'build_studio_v4.py')
+    for candidate in candidates:
+        if candidate.is_absolute() and candidate.is_file():
+            return candidate.resolve().parent
+    raise RuntimeError('Cannot locate build_studio_v4.py on disk. Open the script from the cloned portfolio blender folder.')
+
+ROOT = find_script_root()
 OUTPUT = ROOT / 'output'
-OUTPUT.mkdir(exist_ok=True)
+OUTPUT.mkdir(parents=True, exist_ok=True)
 RENDER = '--render' in sys.argv
 
 bpy.ops.object.select_all(action='SELECT')
