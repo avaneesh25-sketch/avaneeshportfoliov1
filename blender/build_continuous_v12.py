@@ -39,19 +39,17 @@ def points(obj):
     return [o.matrix_world@Vector(v) for o in [obj]+list(obj.children_recursive) if o.type=='MESH' for v in o.bound_box]
 def locate(stem):
     for d in (source.parents[2]/'assets'/'animations',source.parents[2]/'assets'/'models',Path.home()/'Downloads'):
-        for n in (stem+'.fbx',stem+'(1).fbx',stem+' (1).fbx'):
+        for n in (stem+'.fbx',stem+'(1).fbx',stem+' (1).fbx',stem+' (1)(1).fbx',stem+' (2).fbx'):
             p=d/n
             if p.is_file(): return p
     raise FileNotFoundError(stem+'.fbx')
 scene.frame_set(scene.frame_start); update()
 start_hip=posed('Hips').copy()
 base_z=root.location.z
-walk_ad=rig.animation_data
-if not walk_ad or not walk_ad.action: raise RuntimeError('Original V8 walking action unavailable.')
-walk=(walk_ad.action,getattr(walk_ad,'action_slot',None))
-walk[0].use_fake_user=True
-clips={'walk':walk}
-for key,stem in [('stand','Sit To Stand'),('sit','Sitting'),('reach','Sit To Type'),('type','Typing'),('return','Type To Sit')]:
+# Import the walking clip independently: the room preview may have
+# detached the original action or moved it into an NLA track.
+clips={}
+for key,stem in [('walk','Zombie Walk'),('stand','Sit To Stand'),('sit','Sitting'),('reach','Sit To Type'),('type','Typing'),('return','Type To Sit')]:
     before=set(bpy.data.objects)
     bpy.ops.import_scene.fbx(filepath=str(locate(stem)),use_anim=True,automatic_bone_orientation=False)
     imported=list(set(bpy.data.objects)-before)
