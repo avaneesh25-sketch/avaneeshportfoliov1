@@ -232,7 +232,7 @@ hands=(pos('LeftHand')+pos('RightHand'))/2
 delta=hands-h
 desired=key-delta
 work_seat=Vector((max(-1.68,min(-1.42,desired.x)),max(-.95,min(-.50,desired.y)),seat_z))
-game_seat=Vector((.03,-.72,seat_z))
+game_seat=Vector((.40,-.72,seat_z))
 print('WORK seat desired',fmt(desired),'constrained',fmt(work_seat),'gaming',fmt(game_seat))
 # The sit clip is authored facing away from the chair. Preserve its actual
 # horizontal pelvis displacement, rather than reversing Sit To Stand.
@@ -240,7 +240,15 @@ down=poses['down']
 down_hips=[evaluate(p,entry_yaw) for p in down]
 sit_xy=xy(entry_seat)
 sit_targets=[sit_xy+xy(h-down_hips[-1]) for h in down_hips]
+# In-place sit exports may lack enough backwards displacement to clear
+# the chair before lowering. Add only the missing approach offset.
+raw_start=sit_targets[0].copy()
+safe_start=Vector((max(-1.50,min(-1.00,raw_start.x)),
+                   min(entry_seat.y-.60,max(entry_seat.y-1.05,raw_start.y)),0))
+correction=safe_start-raw_start
+sit_targets=[p+correction*(1-smooth(i/max(1,len(down)-1))) for i,p in enumerate(sit_targets)]
 p3=sit_targets[0]
+print('SIT start correction',fmt(correction))
 p1=Vector((.72,-5.,0)); waypoint=Vector((-.98,-3.55,0)); p2=Vector((-.98,-2.65,0))
 print('PATH P1',fmt(p1),'waypoint',fmt(waypoint),'P2',fmt(p2),'P3',fmt(p3),'seat',fmt(entry_seat))
 if not (-1.9<p3.x<-.4 and -2.55<p3.y<-.60):
@@ -394,13 +402,15 @@ for marker in list(scene.timeline_markers): scene.timeline_markers.remove(marker
 scene.frame_start=1; scene.frame_end=len(frames)
 # Keyframe continuity and diagnostic errors.
 previous_rot={}; previous_camera=None; previous_chair=None; previous_controller=None
-last_eye=None; wrist_errors=[]; seat_errors=[]; feet_errors=[]
+last_eye=None; last_yaw=None; last_look=None; wrist_errors=[]; seat_errors=[]
 def continuous(q,prev):
     q=q.copy()
     if prev is not None and q.dot(prev)<0: q.negate()
     return q
 for f,(pose,target,yaw,s,syaw,w,pitch,mode,label,pick,push) in enumerate(frames,1):
     scene.frame_set(f)
+    if last_yaw is not None: yaw=turn(last_yaw,yaw,1.)
+    last_yaw=yaw
     root.location=(0,0,base_z); root.rotation_euler=(0,0,yaw+offset)
     apply(pose); update()
     h=pos('Hips')
@@ -455,9 +465,12 @@ for f,(pose,target,yaw,s,syaw,w,pitch,mode,label,pick,push) in enumerate(frames,
     if last_eye is not None: eye=last_eye.lerp(eye,.65)
     last_eye=eye.copy(); camera.location=eye
     look=Vector((heading.x,heading.y,pitch))
-    if mode in ('type','game') and pick>.8:
+    if mode in ('type','game'):
         screen=center(monitor if mode=='type' else tv)
-        look=look.normalized().lerp((screen-eye).normalized(),.30)
+        look=look.normalized().lerp((screen-eye).normalized(),.30*pick)
+    look=look.normalized()
+    if last_look is not None: look=last_look.lerp(look,.65).normalized()
+    last_look=look.copy()
     camera.rotation_quaternion=continuous(look.to_track_quat('-Z','Y'),previous_camera)
     previous_camera=camera.rotation_quaternion.copy()
     for p in rig.pose.bones:
