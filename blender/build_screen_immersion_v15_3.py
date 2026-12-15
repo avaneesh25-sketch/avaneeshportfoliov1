@@ -73,6 +73,20 @@ def locate(stem):
 stems={'idle':'Zombie Idle','walk':'Zombie Walk','down':'Stand To Sit',
        'sit':'Sitting','reach':'Sit To Type','type':'Typing',
        'return':'Type To Sit','game':'Gaming','up':'Sit To Stand'}
+# Read-only carpet check before importing FBX or changing the room.
+# mathutils.Vector stores single-precision coordinates. Keep a real
+# 1 cm inset beyond the minimum rather than comparing a rounded vector
+# exactly against the double-precision lower bound.
+rug=require('thick woven area rug')
+rlo,rhi=bounds(rug)
+p2=Vector((-.98,-2.65,0))
+p1=Vector((p2.x,max(rlo.y+.31,p2.y-.65),0))
+waypoint=p1.lerp(p2,.5)
+print('CARPET PREFLIGHT bounds',fmt(rlo),fmt(rhi),'start',fmt(p1),'checkpoint',fmt(p2))
+eps=1e-5
+if not (rlo.x+.30-eps<=p1.x<=rhi.x-.30+eps and rlo.y+.30-eps<=p1.y<=rhi.y-.30+eps and p1.y<p2.y-.15):
+    raise RuntimeError('Carpet start outside corridor: bounds='+str((fmt(rlo),fmt(rhi)))+' start='+str(fmt(p1))+' checkpoint='+str(fmt(p2)))
+print('CARPET START PASSED: scroll distance',round((p2-p1).length,3),'m')
 paths={k:locate(v) for k,v in stems.items()}
 print('V15.3 PREFLIGHT:',source.name)
 for k,p in paths.items(): print(k,p)
@@ -266,16 +280,7 @@ if not chair_clear(work_seat,work_yaw):
     raise RuntimeError('V15.3 work chair clearance screening failed; inspect geometry before baking.')
 down=poses['down']
 down_hips=[evaluate(p,entry_yaw) for p in down]
-# Start on the carpet, in the previously screened corridor.
-# Keep the original approach checkpoint and all later choreography.
-rug=require('thick woven area rug')
-rlo,rhi=bounds(rug)
-p2=Vector((-.98,-2.65,0))
-p1=Vector((p2.x,max(rlo.y+.30,p2.y-.65),0))
-if not (rlo.x+.30<=p1.x<=rhi.x-.30 and rlo.y+.30<=p1.y<=rhi.y-.30 and p1.y<p2.y-.15):
-    raise RuntimeError('Carpet start not available in the existing approach corridor; inspect rug bounds.')
-waypoint=p1.lerp(p2,.5)
-print('CARPET START',fmt(p1),'rug bounds',fmt(rlo),fmt(rhi),'scroll distance',round((p2-p1).length,3),'m')
+# Carpet start and checkpoint were validated in read-only preflight.
 heading=Vector((math.cos(entry_yaw),math.sin(entry_yaw),0))
 candidates=[]
 for ex in (-1.25,-1.30,-1.35,-1.40,-1.45):
