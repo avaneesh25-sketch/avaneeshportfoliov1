@@ -1,7 +1,7 @@
 import {media,quiet,release} from '/v17/media.js'
 const $=id=>document.getElementById(id)
 const film=$('film'), audio=$('audio'), rack=$('rack'), msg=$('message'), controls=$('transport'),toggle=$('toggle'),go=$('go')
-const tracks=await fetch('/v17/vinyl/tracks.json').then(r=>r.json())
+const tracks=[{"artist": "Billy Joel", "track": "Vienna", "album": "The Stranger", "url": "/vienna.mp3.mp3"}, {"artist": "Ed Sheeran", "track": "The Hills of Aberfeldy", "album": "-", "url": "/music/ed-sheeran/Ed Sheeran - The Hills of Aberfeldy [Official Video].mp3"}, {"artist": "Elton John", "track": "Yellow Brick Road", "album": "Goodbye Yellow Brick Road (2014 Remaster)", "url": "/music/elton-john/yellow brick road.weba"}, {"artist": "Michael Jackson", "track": "Chicago", "album": "XSCAPE", "url": "/music/michael-jackson/Michael Jackson - Chicago (Official Audio).mp3"}, {"artist": "Queen", "track": "Love Of My Life", "album": "A Night At The Opera", "url": "/music/queen/Queen - Love Of My Life [Lyrics].mp3"}]
 let index=0,state='',cancel,frame,context
 audio.volume=.68
 function mode(next){
@@ -95,7 +95,7 @@ $('change').onclick=async()=>{
 const menu=$('menu'), stage=document.querySelector('main')
 let destination='',seq=0
 function startMenu(){
- mode('entrance')
+ menu.inert=false;mode('entrance')
  if(!quiet()&&!navigator.connection?.saveData)requestAnimationFrame(()=>{if(state==='entrance')clip('idle',true)})
 }
 async function chooseRoute(route){
