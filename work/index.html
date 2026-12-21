@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Avaneesh Pramod · /work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/phase2.css" />
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        if (sessionStorage.getItem("work-preview-seen") === "1" && q.get("entry") !== "takeover") {
+          document.documentElement.classList.add("aw-skip-enter");
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="aw-root">
+  <div class="aw-power-veil" id="awPowerVeil" aria-hidden="true"></div>
+
+  <header class="aw-topbar">
+    <a class="aw-brand" href="#top">
+      <strong>Avaneesh Pramod</strong>
+      <span>Engineer · Builder · Product</span>
+    </a>
+    <nav class="aw-nav" aria-label="Portfolio sections">
+      <div class="aw-pill-group aw-pill-group--tech" role="group" aria-label="View mode">
+        <button type="button" data-recruiter-mode="interactive" aria-pressed="true">Interactive</button>
+        <button type="button" data-recruiter-mode="brief" aria-pressed="false">30s Brief</button>
+      </div>
+      <a href="#projects">Projects</a>
+      <a href="#kit">Kit</a>
+      <a href="#pm-game">Play</a>
+      <a href="#about">About</a>
+      <a href="#experience">Journey</a>
+      <a href="#teardown">Stack</a>
+      <button type="button" class="aw-btn aw-btn--return" id="awReturnRoom">Return to Room</button>
+    </nav>
+  </header>
+
+  <!-- RECRUITER 30-SECOND BRIEF BANNER (shown immediately when 30s Brief is toggled) -->
+  <section class="aw-brief-banner" id="awBriefBanner" aria-label="30-Second Recruiter Summary">
+    <div class="aw-brief-inner">
+      <div>
+        <span class="aw-kicker">30-SECOND RECRUITER BRIEF</span>
+        <h1>Avaneesh Pramod — Engineer, Builder &amp; Product Thinker</h1>
+        <p>
+          Electrical &amp; automation engineer (Yokogawa India, -20% handover cycle time) transitioning into product management, 0→1 consumer ventures (7 Senses, Coffee Koffee, SPILL), hardware discovery (15 athlete interviews), and local AI agents (Dobby).
+        </p>
+      </div>
+      <div class="aw-brief-actions">
+        <a class="aw-btn aw-btn--primary" href="../content/work/product-resume.pdf" target="_blank" rel="noopener">Product Resume PDF ↗</a>
+        <a class="aw-btn" href="../content/work/founders-office-resume.pdf" target="_blank" rel="noopener">Founder's Office Resume PDF ↗</a>
+        <a class="aw-btn" href="#projects">Jump to Projects ↓</a>
+        <button type="button" class="aw-btn" id="awBriefToInteractive">Watch Cinematic Intro</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. CINEMATIC SCROLL-DRIVEN HERO & IDENTITY STORYBOARD -->
+  <section id="top" class="aw-hero-track" aria-label="Cinematic identity introduction">
+    <div class="aw-hero-sticky" id="awHeroSticky">
+      <!-- Subtle dynamic studio rim backdrop -->
+      <div class="aw-studio-glow" id="awStudioGlow" aria-hidden="true"></div>
+
+      <!-- Back-depth floating project tiles (pass BEHIND Avaneesh's silhouette) -->
+      <div class="aw-tiles-layer aw-tiles-layer--back" id="awTilesBack" role="group" aria-label="Projects background orbit"></div>
+
+      <!-- Seamless Centered Studio Portrait Stage (4-stage arm transition + 4 identity wardrobes) -->
+      <div class="aw-portrait-stage" aria-hidden="true">
+        <div class="aw-portrait-wrap" id="awPortraitWrap">
+          <img id="awPortraitCrossed" src="./assets/portraits/arms-crossed.webp" alt="" decoding="async" fetchpriority="high" />
+          <img id="awPortraitUncross1" src="./assets/portraits/uncross-1.webp" alt="" decoding="async" style="opacity:0;" />
+          <img id="awPortraitUncross2" src="./assets/portraits/uncross-2.webp" alt="" decoding="async" style="opacity:0;" />
+          <img id="awPortraitPalm" src="./assets/portraits/suit-palm.webp" alt="" decoding="async" style="opacity:0;" />
+          <img id="awRoleEngineer" src="./assets/portraits/role-engineer.webp" alt="" decoding="async" style="opacity:0;" />
+          <img id="awRoleProduct" src="./assets/portraits/role-product.webp" alt="" decoding="async" style="opacity:0;" />
+          <img id="awRoleFounder" src="./assets/portraits/role-founder.webp" alt="" decoding="async" style="opacity:0;" />
+          <img id="awRoleAi" src="./assets/portraits/role-ai.webp" alt="" decoding="async" style="opacity:0;" />
+          <span class="aw-palm-marker" id="awPalmMarker"></span>
+        </div>
+      </div>
+
+      <!-- Warm/cool reflected palm illumination -->
+      <div class="aw-palm-glow" id="awPalmGlow" aria-hidden="true"></div>
+
+      <!-- Front-depth floating project tiles (pass IN FRONT of Avaneesh) -->
+      <div class="aw-tiles-layer aw-tiles-layer--front" id="awTilesFront" role="group" aria-label="Projects foreground orbit"></div>
+
+      <!-- Foreground curled fingers overlay (makes 3D props sit convincingly inside the cupped palm) -->
+      <div class="aw-portrait-stage aw-portrait-stage--fg" aria-hidden="true">
+        <div class="aw-portrait-wrap aw-portrait-wrap--fg">
+          <img id="awPalmForeground" src="./assets/portraits/palm-foreground.webp" alt="" decoding="async" style="opacity:0;" />
+        </div>
+      </div>
+
+      <!-- Editorial Story Quote & Identity Copy -->
+      <blockquote id="story" class="aw-story-beat" aria-live="polite"></blockquote>
+
+      <!-- Minimal Opening Header & Controls -->
+      <div class="aw-hero-head">
+        <div class="aw-hero-title">
+          <span class="aw-kicker">SELECTED SYSTEMS &amp; VENTURES</span>
+          <h1>What I&rsquo;ve built.</h1>
+        </div>
+        <div class="aw-hero-actions">
+          <button type="button" class="aw-btn" id="awReplayBtn">Replay</button>
+          <button type="button" class="aw-btn aw-btn--primary" id="awSkipBtn">Skip intro ↓</button>
+        </div>
+      </div>
+
+      <div aria-hidden="true"></div>
+
+      <aside class="aw-hover-card" id="awHoverCard" hidden></aside>
+      <aside class="aw-focus-card" id="awFocusCard" hidden aria-live="polite"></aside>
+
+      <!-- Quiet Bottom Scroll Indicator & Timeline Progress -->
+      <div class="aw-hero-dock">
+        <span class="aw-stage-status" id="awStageStatus">Scroll to explore ↓</span>
+        <span class="aw-timeline-track" aria-hidden="true"><i id="awTimelineFill"></i></span>
+        <div class="aw-dock-controls">
+          <div class="aw-pill-group aw-pill-group--tech" id="awLensGroup" role="group" aria-label="Filter projects"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. S-SHAPED CINEMATIC FILMSTRIP PROJECT SHOWCASE (positioned directly below hero) -->
+  <section id="projects" class="aw-section aw-projects-section" aria-label="Selected projects showcase">
+    <div class="aw-section-head aw-projects-head">
+      <div>
+        <span class="aw-kicker">01 / FILMSTRIP ARCHIVE · 5 MOST RECENT BUILDS</span>
+        <h2>Recent things I&rsquo;ve <em>shipped.</em></h2>
+      </div>
+      <div class="aw-pill-group aw-pill-group--tech" id="awProjectFilterGroup" role="group" aria-label="Filter selected work"></div>
+    </div>
+    <div class="aw-projects-grid" id="awProjectsGrid"></div>
+  </section>
+
+  <!-- 3. THE KIT, ON A KEYBOARD (PUSHED UP: HIDDEN DRAWER UNTIL PRESS + FLYING CIRCULAR ORB) -->
+  <section id="kit" class="aw-section aw-reveal" aria-label="Tools and technologies keyboard">
+    <div class="aw-section-head">
+      <div>
+        <span class="aw-kicker">02 / THE KIT, ON A KEYBOARD</span>
+        <h2>Press any key to see what I <em>built with it.</em></h2>
+      </div>
+      <p>
+        A tactile 3D map of the tools I open across AI, automation, hardware, product, and strategy. Hit any keycap—or tap Space—to launch its badge into view.
+      </p>
+    </div>
+    <div id="awKitKeyboardRoot"></div>
+  </section>
+
+  <!-- 4. INTERACTIVE PRODUCT TRADEOFF STAR: SHIP OR KILL? -->
+  <section id="pm-game" class="aw-section aw-reveal" aria-label="Product Tradeoff Star and Ship or Kill challenge">
+    <div class="aw-section-head">
+      <div>
+        <span class="aw-kicker">03 / PRODUCT TRADEOFF STAR · SHIP OR KILL?</span>
+        <h2>Every call pulls <em>six forces</em> at once.</h2>
+      </div>
+      <p>
+        Hover the star to feel the tension, then make six real product calls from my builds. Each spike grows when that force wins—keep the golden Product Core centered while shipping fast.
+      </p>
+    </div>
+    <div id="awPmSwipeRoot"></div>
+  </section>
+
+  <!-- 5. ABOUT ME & RESUME ACCESS -->
+  <section id="about" class="aw-section aw-reveal" aria-label="About Avaneesh Pramod">
+    <div class="aw-intro-grid">
+      <div class="aw-portrait-frame">
+        <img
+          src="../content/about/photo.jpeg"
+          alt="Avaneesh Pramod"
+          onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+        />
+        <span class="aw-portrait-fallback" hidden>AP</span>
+      </div>
+      <div class="aw-intro-copy">
+        <span class="aw-kicker">04 / ABOUT AVANEESH</span>
+        <h2>Built at the intersection of <em>systems</em>, discovery &amp; execution.</h2>
+        <p>
+          I understand how things work, question why they exist, build better alternatives, and take ownership of making them real. Electrical &amp; automation engineering background (Yokogawa India, Bharat Electronics) paired with 0→1 product building, consumer ventures (Masters&rsquo; Union PGP-TBM, 7 Senses, Coffee Koffee, SPILL), hardware prototypes, and local AI systems (Dobby).
+        </p>
+        <div class="aw-recruiter-strip" id="resume">
+          <a class="aw-btn aw-btn--primary" href="../content/work/product-resume.pdf" target="_blank" rel="noopener">Product Resume PDF ↗</a>
+          <a class="aw-btn" href="../content/work/founders-office-resume.pdf" target="_blank" rel="noopener">Founder&rsquo;s Office Resume PDF ↗</a>
+          <a class="aw-btn" href="https://github.com/avaneesh25-sketch" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="aw-btn" href="https://www.linkedin.com/in/avaneesh-pramod-805527280" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="aw-btn" href="mailto:avaneeshpramod25@gmail.com">avaneeshpramod25@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. WHERE I BUILT WHAT (TIMELINE & CERTIFICATIONS) -->
+  <section id="experience" class="aw-section aw-reveal" aria-label="Where I built what and experience">
+    <div class="aw-section-head">
+      <div>
+        <span class="aw-kicker">05 / WHERE I BUILT WHAT · JOURNEY &amp; TRACK RECORD</span>
+        <h2>Where I picked it up &amp; <em>shipped.</em></h2>
+      </div>
+      <p>
+        Every organization, campus lab, and studio chapter—with expandable drawers showing the exact builds, cases, and systems shipped at each stop.
+      </p>
+    </div>
+
+    <ol class="aw-journey-tl" id="awJourneyTimeline"></ol>
+
+    <div class="aw-cert-strip">
+      <span class="aw-kicker" style="margin:0;">VERIFIED CERTIFICATIONS</span>
+      <div class="aw-chip-row" id="awCertChips" style="margin-top:0;"></div>
+    </div>
+  </section>
+
+  <!-- 7. INTERACTIVE EXPLODED CAPABILITY STACK (LAST SECTION) -->
+  <section id="teardown" class="aw-section aw-reveal" aria-label="Interactive capability stack">
+    <div class="aw-section-head">
+      <div>
+        <span class="aw-kicker">06 / INTERACTIVE CAPABILITY STACK</span>
+        <h2>Combine layers to see how they connect.</h2>
+      </div>
+      <p>
+        Select any 1 or 2 capability layers below to inspect verified engineering, discovery, business, and execution intersections across real builds.
+      </p>
+    </div>
+    <div class="aw-exploded-wrap">
+      <div>
+        <div class="aw-stack-controls">
+          <span class="aw-kicker" style="margin:0;">4-LAYER CAPABILITY STACK</span>
+          <button type="button" class="aw-btn" id="awExplodeToggle">Collapse Stack</button>
+        </div>
+        <div class="aw-stack-column is-exploded" id="awStackColumn"></div>
+      </div>
+      <div class="aw-bridge-panel" id="awBridgePanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <footer class="aw-footer">
+    <span>AVANEESH PRAMOD · ENGINEER · BUILDER · PRODUCT</span>
+    <span class="aw-footer-right">
+      <button type="button" class="aw-btn aw-btn--return" id="awFooterReturnRoom">Return to 3D Workstation ↩</button>
+      <a href="#top" class="aw-backtop">Back to top ↑</a>
+    </span>
+  </footer>
+
+  <nav class="aw-float-dock" id="awFloatDock" aria-label="Quick section jump">
+    <a href="#projects" data-dock-id="projects">Projects</a>
+    <a href="#kit" data-dock-id="kit">Kit</a>
+    <a href="#pm-game" data-dock-id="pm-game">Play</a>
+    <a href="#experience" data-dock-id="experience">Journey</a>
+    <a href="#teardown" data-dock-id="teardown">Stack</a>
+  </nav>
+
+  <dialog class="aw-dialog" id="awProjectDialog" aria-label="Project case study">
+    <div id="awDialogBody"></div>
+  </dialog>
+
+  <script type="module" src="./src/main-phase2.js"></script>
+</body>
+</html>

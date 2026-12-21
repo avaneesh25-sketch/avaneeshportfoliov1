@@ -1,0 +1,50 @@
+Work preview — not the live /work page.
+
+Open from the portfolio root:
+  python -m http.server 8765
+  http://localhost:8765/work/preview/
+  http://localhost:8765/work/preview/yokogawa/
+  http://localhost:8765/work/preview/coffee-koffee/
+  http://localhost:8765/work/preview/7-senses/
+  http://localhost:8765/work/preview/hardware/
+
+What this replaces later
+  The professional page inside the workstation monitor.
+  It does not replace index.html, v3/work.html, or the Blender timeline.
+
+Entry hook (already on this page)
+  Marker: WORK | WEB TAKEOVER
+  Also accepted: WORK | TAKEOVER /work
+  Event the room can dispatch: portfolio:work-enter
+  Same-origin message: { type: "portfolio:work-enter" }
+  Direct open: /work/preview/?entry=takeover
+  When the page is ready it dispatches portfolio:work-ready
+  with detail.route "/work" and detail.child null or the case slug.
+  window.portfolioWork.enter() repeats the monitor power-on.
+
+Exit hook (already on this page)
+  Button: Return to room
+  Key: Escape
+  Event: portfolio:return-to-room
+  detail.marker: "WORK | RETURN PREVIEW"
+  detail.resume: "RETURN TO ROOM"
+  detail.route: "/work"
+  Same event is posted to window.parent when this page is framed.
+  The preview stays put. The room player is what should resume.
+  window.portfolioWork.exit() fires the same hook.
+
+How to wire it later, without doing it now
+  1. At WORK | WEB TAKEOVER, pause playback and show this page
+     (iframe or navigation). Pass ?entry=takeover on first entry.
+  2. Listen for portfolio:return-to-room.
+  3. Hide the page and resume at WORK | RETURN PREVIEW
+     (older marker name: WORK | RETURN TO ROOM).
+  4. To make it the real route, move these files from work/preview/
+     to work/ so the URL is /work/ and /work/<case>/.
+     Keep dispatching route "/work". Do not point the handoff at /play.
+
+Content
+  Card titles, descriptions, metrics, and PDF paths are refreshed from
+  content/work/resume.json when that file loads.
+  Longer case bullets live only in work/preview/cases.json.
+  Résumé PDFs are linked, not copied.

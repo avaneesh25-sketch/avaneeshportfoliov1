@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Avaneesh Pramod · /play — CRT-96 Desktop &amp; Studio GP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body class="pg-root">
+  <!-- Minimal Outer Room Bar (Outside the CRT Monitor) -->
+  <header class="crt-room-bar">
+    <div class="crt-room-left">
+      <strong>AVANEESH PRAMOD</strong>
+      <span>CRT STATION 02 · /PLAY</span>
+    </div>
+    <div class="crt-room-right">
+      <a class="pg-chip-btn" href="../work/">/work Portfolio ↗</a>
+      <button type="button" class="pg-chip-btn pg-chip-btn--gold" id="pgRoomReturnBtn">Return to 3D Room ↩</button>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       PROPER VINTAGE COMPUTER CRT MONITOR (Centerpiece of /play!)
+       =================================================================== -->
+  <main class="crt-desk-scene">
+    <div class="crt-monitor" id="crtMonitor">
+      <!-- Molded Plastic Outer CRT Casing -->
+      <div class="crt-bezel">
+        <div class="crt-bezel-vents" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <!-- Recessed Curved Glass CRT Viewport -->
+        <div class="crt-screen-recess">
+          <div class="crt-screen" id="crtScreen">
+            <!-- CRT Phosphor Power-Off Veil -->
+            <div class="crt-power-off" id="crtPowerOff" hidden>
+              <span>NO SIGNAL · PRESS POWER ON MONITOR CHIN</span>
+            </div>
+
+            <!-- RETRO DESKTOP OS ("STUDIO OS 96") -->
+            <div class="os-desktop" id="osDesktop">
+              <!-- Subtle Desktop Wallpaper Branding -->
+              <div class="os-wallpaper-mark" aria-hidden="true">
+                <span>STUDIO OS 96</span>
+                <small>CLICK ANY FOLDER TO OPEN</small>
+              </div>
+
+              <!-- Desktop Folders Column (Separate Folders: Mario Kart, Photos, Top 10, Vinyl!) -->
+              <div class="os-icons" role="list" aria-label="Desktop folders">
+                <button type="button" class="os-icon" data-open-win="winKart" role="listitem">
+                  <span class="os-folder-glyph os-folder--kart" aria-hidden="true">
+                    <svg viewBox="0 0 64 54" fill="none">
+                      <path d="M4 11h20l5 6h31v31a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V11Z" fill="#e63228" stroke="#181210" stroke-width="3"/>
+                      <path d="M4 18h56v30a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V18Z" fill="#ff5247" stroke="#181210" stroke-width="3"/>
+                      <rect x="16" y="29" width="32" height="12" rx="3" fill="#ffd93d" stroke="#181210" stroke-width="2.5"/>
+                      <circle cx="23" cy="43" r="4.5" fill="#181210"/><circle cx="41" cy="43" r="4.5" fill="#181210"/>
+                      <rect x="27" y="23" width="10" height="7" rx="2" fill="#fff" stroke="#181210" stroke-width="2"/>
+                    </svg>
+                  </span>
+                  <strong>Mario Kart</strong>
+                  <small>2-Act GP</small>
+                </button>
+
+                <button type="button" class="os-icon" data-open-win="winPhotos" role="listitem">
+                  <span class="os-folder-glyph os-folder--photos" aria-hidden="true">
+                    <svg viewBox="0 0 64 54" fill="none">
+                      <path d="M4 11h20l5 6h31v31a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V11Z" fill="#d99638" stroke="#181210" stroke-width="3"/>
+                      <path d="M4 18h56v30a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V18Z" fill="#f2bd5b" stroke="#181210" stroke-width="3"/>
+                      <rect x="17" y="24" width="30" height="21" rx="2" fill="#fff7e6" stroke="#181210" stroke-width="2.4"/>
+                      <path d="M20 41l8-9 6 6 5-5 6 8H20Z" fill="#2e993a"/>
+                      <circle cx="38" cy="30" r="3" fill="#ffd93d"/>
+                    </svg>
+                  </span>
+                  <strong>Photos</strong>
+                  <small>Personal Roll</small>
+                </button>
+
+                <button type="button" class="os-icon" data-open-win="winLeaderboard" role="listitem">
+                  <span class="os-folder-glyph os-folder--lb" aria-hidden="true">
+                    <svg viewBox="0 0 64 54" fill="none">
+                      <path d="M4 11h20l5 6h31v31a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V11Z" fill="#2563eb" stroke="#181210" stroke-width="3"/>
+                      <path d="M4 18h56v30a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V18Z" fill="#38bdf8" stroke="#181210" stroke-width="3"/>
+                      <path d="M23 25h18v7a9 9 0 0 1-18 0v-7Z" fill="#ffd93d" stroke="#181210" stroke-width="2.4"/>
+                      <path d="M32 41v5M25 46h14" stroke="#181210" stroke-width="2.8" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                  <strong>Top 10</strong>
+                  <small>Leaderboard</small>
+                </button>
+
+                <button type="button" class="os-icon" data-open-win="winVinyl" role="listitem">
+                  <span class="os-folder-glyph os-folder--vinyl" aria-hidden="true">
+                    <svg viewBox="0 0 64 54" fill="none">
+                      <path d="M4 11h20l5 6h31v31a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V11Z" fill="#7e22ce" stroke="#181210" stroke-width="3"/>
+                      <path d="M4 18h56v30a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V18Z" fill="#a855f7" stroke="#181210" stroke-width="3"/>
+                      <circle cx="32" cy="35" r="12" fill="#141418" stroke="#181210" stroke-width="2.4"/>
+                      <circle cx="32" cy="35" r="4.5" fill="#ffd93d"/>
+                    </svg>
+                  </span>
+                  <strong>Vinyl</strong>
+                  <small>Music Deck</small>
+                </button>
+              </div>
+
+              <!-- Quick Welcome Sticky Note on Desktop -->
+              <aside class="os-sticky" id="osSticky">
+                <div class="os-sticky-bar">
+                  <span>README.TXT</span>
+                  <button type="button" id="osCloseSticky" aria-label="Close note">×</button>
+                </div>
+                <p>
+                  <strong>Welcome to Avaneesh’s CRT-96.</strong><br />
+                  Open <b>Mario Kart</b> to race (starts on my v0.1 prototype → product twist → full engine) or browse <b>Photos</b>, <b>Top 10</b>, and <b>Vinyl</b> in their own folders.
+                </p>
+              </aside>
+
+              <!-- =======================================================
+                   WINDOW 1: MARIO KART FOLDER (Name + Kart + Launch!)
+                   ======================================================= -->
+              <section class="os-win" id="winKart" hidden aria-label="Mario Kart folder">
+                <div class="os-win-bar">
+                  <span class="os-win-title">📁 C:\AVANEESH\MARIO_KART\</span>
+                  <div class="os-win-btns">
+                    <button type="button" data-close-win="winKart" aria-label="Close Mario Kart folder">×</button>
+                  </div>
+                </div>
+                <div class="os-win-body os-kart-body">
+                  <div class="os-kart-left">
+                    <div class="pg-crt-preview-art" aria-hidden="true">
+                      <div class="pg-prev-sky"></div>
+                      <div class="pg-prev-road"></div>
+                      <div class="pg-prev-title">
+                        <span>16-BIT PROTOTYPE → KART ROYALE</span>
+                        <strong>MARIO KART.EXE</strong>
+                        <small>SPILL COFFEE BOOSTS · TOP 10 TRACKER</small>
+                      </div>
+                    </div>
+
+                    <div class="pg-name-box">
+                      <label for="pgRacerNameInput">ENTER RACER NAME (LOGS TO TOP 10 &amp; VISITOR COUNT)</label>
+                      <input
+                        type="text"
+                        id="pgRacerNameInput"
+                        maxlength="14"
+                        placeholder="E.G. AVANEESH, MAYA, RAHUL..."
+                        autocomplete="nickname"
+                      />
+                    </div>
+
+                    <div class="pg-kart-picker" role="group" aria-label="Choose kart">
+                      <button type="button" class="pg-kart-opt is-active" data-kart="obsidian" aria-pressed="true">
+                        <i style="background:linear-gradient(135deg,#e63228,#ffd93d);"></i>
+                        <div>
+                          <strong>SPILL GT</strong>
+                          <small>Drift Turbo</small>
+                        </div>
+                      </button>
+                      <button type="button" class="pg-kart-opt" data-kart="dobby" aria-pressed="false">
+                        <i style="background:linear-gradient(135deg,#2563eb,#38bdf8);"></i>
+                        <div>
+                          <strong>Dobby Kart</strong>
+                          <small>Sharp Steer</small>
+                        </div>
+                      </button>
+                      <button type="button" class="pg-kart-opt" data-kart="yokogawa" aria-pressed="false">
+                        <i style="background:linear-gradient(135deg,#16a34a,#ffd93d);"></i>
+                        <div>
+                          <strong>Yokogawa RS</strong>
+                          <small>Top Speed</small>
+                        </div>
+                      </button>
+                    </div>
+
+                    <div class="pg-start-actions">
+                      <button type="button" class="pg-btn-arcade" id="pgLaunchRaceBtn">▶ RUN MARIO_KART.EXE</button>
+                      <button type="button" class="pg-btn-ghost" id="pgLaunchTimeTrialBtn">Free Roam</button>
+                    </div>
+                  </div>
+
+                  <div class="os-kart-right">
+                    <div class="os-mini-spill">
+                      <img src="../work/assets/projects/spill-mug-front.png" alt="SPILL mini coffee cup boost" />
+                      <div>
+                        <strong>SPILL COFFEE BOOST</strong>
+                        <small>Grab mini SPILL cups on track &amp; in ? boxes for instant turbo!</small>
+                      </div>
+                    </div>
+                    <div class="os-mini-lb-head">
+                      <span>TOP 5 · LIVE</span>
+                      <button type="button" class="os-link-btn" data-open-win="winLeaderboard">Full Top 10 →</button>
+                    </div>
+                    <div class="pg-lb-table-wrap">
+                      <table class="pg-lb-table">
+                        <thead>
+                          <tr><th>#</th><th>CHG</th><th>RACER</th><th>BEST</th></tr>
+                        </thead>
+                        <tbody id="pgMiniLeaderboardBody"></tbody>
+                      </table>
+                    </div>
+                    <div class="pg-key-legend">
+                      <span><b>W/↑</b> Gas</span>
+                      <span><b>A/D</b> Steer</span>
+                      <span><b>SPACE</b> Drift</span>
+                      <span><b>E</b> SPILL</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- =======================================================
+                   WINDOW 2: PHOTOS FOLDER (Separate Personal Photos Folder!)
+                   ======================================================= -->
+              <section class="os-win os-win--wide" id="winPhotos" hidden aria-label="Photos folder">
+                <div class="os-win-bar">
+                  <span class="os-win-title">📁 C:\AVANEESH\PHOTOS\</span>
+                  <div class="os-win-btns">
+                    <button type="button" data-close-win="winPhotos" aria-label="Close Photos folder">×</button>
+                  </div>
+                </div>
+                <div class="os-win-body">
+                  <div class="pg-photo-toolbar">
+                    <div class="pg-filter-pills" id="pgPhotoFilters" role="group" aria-label="Filter personal photos">
+                      <button type="button" data-pcat="all" aria-pressed="true">All (6)</button>
+                      <button type="button" data-pcat="life" aria-pressed="false">Life &amp; Gym</button>
+                      <button type="button" data-pcat="campus" aria-pressed="false">Campus &amp; Wins</button>
+                      <button type="button" data-pcat="reels" aria-pressed="false">Reels</button>
+                    </div>
+                    <label class="pg-btn-ghost pg-upload-label" title="Add extra photos exported from Apple Photos">
+                      + Add Apple Photos
+                      <input type="file" id="pgPhotoUpload" accept="image/*" multiple hidden />
+                    </label>
+                  </div>
+                  <div class="pg-polaroid-grid" id="pgPhotoGrid"></div>
+                </div>
+              </section>
+
+              <!-- =======================================================
+                   WINDOW 3: TOP 10 LEADERBOARD FOLDER
+                   ======================================================= -->
+              <section class="os-win" id="winLeaderboard" hidden aria-label="Top 10 Leaderboard">
+                <div class="os-win-bar">
+                  <span class="os-win-title">🏆 C:\AVANEESH\TOP_10_LEADERBOARD.LOG</span>
+                  <div class="os-win-btns">
+                    <button type="button" data-close-win="winLeaderboard" aria-label="Close Leaderboard">×</button>
+                  </div>
+                </div>
+                <div class="os-win-body">
+                  <div class="pg-lb-head">
+                    <div>
+                      <span class="pg-pixel-badge pg-pixel-badge--gold">TOP 10 CIRCUIT STANDINGS</span>
+                      <p class="pg-lb-sub">Visitor runs, best laps, 3-lap totals &amp; rank movements (▲ / ▼ / NEW).</p>
+                    </div>
+                    <div class="pg-lb-counters">
+                      <div>
+                        <strong id="pgTotalRuns">0</strong>
+                        <span>RUNS</span>
+                      </div>
+                      <div>
+                        <strong id="pgUniqueRacers">0</strong>
+                        <span>RACERS</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="pg-lb-table-wrap">
+                    <table class="pg-lb-table" aria-label="Top 10 Leaderboard">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>CHG</th>
+                          <th>RACER</th>
+                          <th>BEST LAP</th>
+                          <th>3-LAP TOTAL</th>
+                        </tr>
+                      </thead>
+                      <tbody id="pgLeaderboardBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+
+              <!-- =======================================================
+                   WINDOW 4: VINYL MUSIC FOLDER
+                   ======================================================= -->
+              <section class="os-win" id="winVinyl" hidden aria-label="Vinyl Records Player">
+                <div class="os-win-bar">
+                  <span class="os-win-title">💿 C:\AVANEESH\VINYL_DECK.APP</span>
+                  <div class="os-win-btns">
+                    <button type="button" data-close-win="winVinyl" aria-label="Close Vinyl player">×</button>
+                  </div>
+                </div>
+                <div class="os-win-body">
+                  <p class="pg-lb-sub" style="margin-bottom:14px;">Click any record to spin it inside your CRT studio.</p>
+                  <div class="pg-vinyl-grid" id="pgVinylGrid"></div>
+                </div>
+              </section>
+
+              <!-- =======================================================
+                   IN-CRT GAME SCREEN (3-STEP ARC INSIDE THE CRT MONITOR!)
+                   Step 1: v0.1 16-bit Prototype -> Step 2: Product Quote -> Step 3: Full Kart Royale
+                   ======================================================= -->
+              <div class="pg-game-modal" id="pgGameModal" hidden>
+                <div class="pg-stage" id="pgStage">
+                  <canvas id="pgCanvas" class="is-retro-pixel" aria-label="Studio GP Retro Kart Racer"></canvas>
+                  <div class="pg-speed-vignette" id="pgSpeedVignette" aria-hidden="true"></div>
+                </div>
+
+                <!-- In-Game Top Strip -->
+                <div class="pg-topbar">
+                  <div class="pg-brand">
+                    <span class="pg-crt-dot" aria-hidden="true"></span>
+                    <strong id="pgActiveRacerTag">PLAYER 1</strong>
+                    <span>v0.1 PROTOTYPE</span>
+                  </div>
+                  <div class="pg-top-actions">
+                    <button type="button" class="pg-chip-btn pg-chip-btn--cyan" id="pgTriggerTwistBtn">⚡ Next: Product Insight</button>
+                    <button type="button" class="pg-chip-btn" id="pgPixelToggle" aria-pressed="true">RETRO: ON</button>
+                    <button type="button" class="pg-chip-btn" id="pgBgmToggle" aria-pressed="true">8-BIT: ON</button>
+                    <button type="button" class="pg-chip-btn" id="pgSoundToggle" aria-pressed="true">SFX: ON</button>
+                    <button type="button" class="pg-chip-btn pg-chip-btn--gold" id="pgExitGameBtn">✕ Desktop</button>
+                  </div>
+                </div>
+
+                <!-- Live Retro Mario Kart HUD -->
+                <div class="pg-hud" id="pgHud">
+                  <div class="pg-item-panel">
+                    <div class="pg-item-box" id="pgItemBox" aria-live="polite">
+                      <span class="pg-item-icon" id="pgItemIcon">?</span>
+                    </div>
+                    <div class="pg-item-meta">
+                      <span class="pg-item-kicker">ITEM [E / SHIFT]</span>
+                      <strong id="pgItemLabel">GRAB ? OR SPILL CUP</strong>
+                    </div>
+                  </div>
+
+                  <div class="pg-zone-toast" id="pgZoneToast" aria-live="polite">
+                    <span class="pg-zone-kicker" id="pgZoneKicker">SECTOR 01</span>
+                    <strong id="pgZoneTitle">YOKOGAWA STRAIGHT</strong>
+                  </div>
+
+                  <div class="pg-race-stats">
+                    <div class="pg-pos-badge">
+                      <strong id="pgPosNum">1</strong>
+                      <sup id="pgPosSuffix">ST</sup>
+                      <span class="pg-pos-total">/ 4</span>
+                    </div>
+                    <div class="pg-lap-box">
+                      <div class="pg-stat-row"><span>LAP</span><strong id="pgLapText">1 / 3</strong></div>
+                      <div class="pg-stat-row"><span>TIME</span><strong id="pgTimeText">00:00.0</strong></div>
+                      <div class="pg-stat-row"><span>SPILL</span><strong id="pgCupsText">0 ☕</strong></div>
+                    </div>
+                  </div>
+
+                  <div class="pg-center-call" id="pgCenterCall" aria-live="assertive"></div>
+
+                  <div class="pg-minimap-wrap">
+                    <canvas id="pgMinimap" width="134" height="134" aria-label="Track minimap"></canvas>
+                  </div>
+
+                  <div class="pg-speedo">
+                    <div class="pg-drift-meter">
+                      <span>DRIFT TURBO</span>
+                      <div class="pg-drift-bar"><i id="pgDriftFill"></i></div>
+                    </div>
+                    <div class="pg-speed-readout">
+                      <strong id="pgSpeedNum">0</strong>
+                      <span>KM/H</span>
+                    </div>
+                    <div class="pg-controls-mini">
+                      <span>W GAS</span><span>A/D STEER</span><span>SPACE DRIFT</span><span>E ITEM</span>
+                    </div>
+                  </div>
+
+                  <div class="pg-touch-controls" id="pgTouchControls" aria-label="Touch controls">
+                    <div class="pg-touch-left">
+                      <button type="button" class="pg-touch-btn" data-touch="left">◀</button>
+                      <button type="button" class="pg-touch-btn" data-touch="right">▶</button>
+                    </div>
+                    <div class="pg-touch-right">
+                      <button type="button" class="pg-touch-btn pg-touch-btn--item" data-touch="item">ITEM</button>
+                      <button type="button" class="pg-touch-btn pg-touch-btn--drift" data-touch="drift">DRIFT</button>
+                      <button type="button" class="pg-touch-btn pg-touch-btn--gas" data-touch="gas">GAS</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- STEP 2: PHILOSOPHICAL PRODUCT DIFFERENCE INTERLUDE -->
+                <section class="pg-overlay pg-twist-overlay" id="pgTwistOverlay" hidden aria-label="Product difference philosophy">
+                  <div class="pg-menu-card pg-twist-card">
+                    <span class="pg-pixel-badge">THE DIFFERENCE · COPIED VS. GREAT PRODUCT</span>
+                    <blockquote class="pg-phil-quote">
+                      “Anyone can copy features in a weekend. A great product isn’t what you built from scratch—it’s <em>why</em> the user stays past second ten.”
+                    </blockquote>
+                    <p class="pg-twist-body">
+                      You just drove my quick 16-bit prototype. In <strong>Product &amp; Product Growth</strong>, winning isn’t ego-coding every shader from zero—it’s combining ruthless <strong>build-vs-leverage judgment</strong>, <strong>first-10-second activation</strong>, and a <strong>retention loop</strong> people actually remember.
+                    </p>
+                    <div class="pg-twist-pillars">
+                      <div>
+                        <strong>01 · COPIED</strong>
+                        <p>Replicates the surface, ignores the feel, and forgets why anyone should come back tomorrow.</p>
+                      </div>
+                      <div>
+                        <strong>02 · LEVERAGED</strong>
+                        <p>Stands on an open-source, 127-agent MIT engine (<em>Kart Royale</em>) instead of wasting sprints reinventing physics.</p>
+                      </div>
+                      <div>
+                        <strong>03 · GREAT PRODUCT</strong>
+                        <p>Puts taste, brand (SPILL Coffee boosts), and a social growth loop (Top 10 rank deltas) right around the core magic.</p>
+                      </div>
+                    </div>
+                    <div class="pg-start-actions">
+                      <button type="button" class="pg-btn-arcade" id="pgSwitchToRoyaleBtn">ENTER FULL MARIO KART (KART ROYALE) ▶</button>
+                      <button type="button" class="pg-btn-ghost" id="pgKeepProtoBtn">Keep Driving v0.1 Prototype</button>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- FINISH PODIUM + LIVE TOP 10 -->
+                <section class="pg-overlay" id="pgFinishOverlay" hidden aria-label="Race results">
+                  <div class="pg-menu-card pg-finish-card">
+                    <span class="pg-pixel-badge pg-pixel-badge--gold" id="pgFinishKicker">CHECKERED FLAG</span>
+                    <h2 id="pgFinishTitle">1st Place!</h2>
+                    <p class="pg-lead" id="pgFinishSub">Logged to Top 10 Leaderboard!</p>
+                    <div class="pg-finish-metrics">
+                      <div><span>3-LAP TOTAL</span><strong id="pgFinTotal">00:00.0</strong></div>
+                      <div><span>BEST LAP</span><strong id="pgFinBest">00:00.0</strong></div>
+                      <div><span>SPILL CUPS</span><strong id="pgFinCups">0</strong></div>
+                    </div>
+                    <div class="pg-lb-table-wrap pg-lb-table-wrap--compact">
+                      <table class="pg-lb-table">
+                        <thead>
+                          <tr><th>#</th><th>CHG</th><th>RACER</th><th>BEST LAP</th><th>TOTAL</th></tr>
+                        </thead>
+                        <tbody id="pgFinishLeaderboardBody"></tbody>
+                      </table>
+                    </div>
+                    <div class="pg-start-actions" style="margin-top:14px;">
+                      <button type="button" class="pg-btn-arcade" id="pgRaceAgainBtn">RACE AGAIN ↺</button>
+                      <button type="button" class="pg-btn-ghost" id="pgFinishToLoungeBtn">Back to CRT Desktop</button>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <!-- STEP 3: FULL KART ROYALE ENGINE INSIDE THE CRT MONITOR (Preloads silently while user opens Mario Kart folder or drives v0.1!) -->
+              <div class="pg-royale-stage" id="pgRoyaleStage" hidden>
+                <div class="pg-royale-bar">
+                  <div class="pg-brand">
+                    <span class="pg-crt-dot" aria-hidden="true"></span>
+                    <strong id="pgRoyaleRacerTag">PLAYER 1</strong>
+                    <span>KART ROYALE · SPILL EDITION</span>
+                  </div>
+                  <div class="pg-royale-meta">
+                    <span class="pg-spill-boost-pill">
+                      <img src="../work/assets/projects/spill-mug-front.png" alt="SPILL boost" />
+                      SPILL COFFEE BOOSTS · FINISH 3 LAPS FOR TOP 10
+                    </span>
+                  </div>
+                  <div class="pg-top-actions">
+                    <button type="button" class="pg-chip-btn" id="pgRoyaleToProtoBtn">↩ v0.1</button>
+                    <button type="button" class="pg-chip-btn pg-chip-btn--gold" id="pgRoyaleExitBtn">✕ Desktop</button>
+                  </div>
+                </div>
+                <iframe
+                  id="pgRoyaleFrame"
+                  title="Kart Royale — MIT-Licensed Engine Customized with SPILL Coffee Boosts"
+                  allow="autoplay; fullscreen; gamepad"
+                ></iframe>
+              </div>
+
+              <!-- Classic Retro OS Bottom Taskbar Inside CRT -->
+              <div class="os-taskbar">
+                <button type="button" class="os-start-btn" id="osStartBtn">⊞ START</button>
+                <div class="os-task-tabs">
+                  <button type="button" class="os-task-pill" data-open-win="winKart">🏎 Mario Kart</button>
+                  <button type="button" class="os-task-pill" data-open-win="winPhotos">📷 Photos</button>
+                  <button type="button" class="os-task-pill" data-open-win="winLeaderboard">🏆 Top 10</button>
+                  <button type="button" class="os-task-pill" data-open-win="winVinyl">💿 Vinyl</button>
+                </div>
+                <div class="os-tray">
+                  <span id="osRunCounterTray">14 RUNS</span>
+                  <span id="osClock">02:15 AM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Authentic CRT Curved Glass Reflection & Scanline Overlay -->
+            <div class="pg-crt-scanlines" id="pgScanlines" aria-hidden="true"></div>
+            <div class="crt-glass-glare" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Authentic Vintage CRT Monitor Bottom Chin (Logo Badge, Contrast Dials, Power LED + Physical Power Switch!) -->
+        <div class="crt-chin">
+          <div class="crt-chin-left">
+            <span class="crt-badge">TRINITRON · AP-96</span>
+            <span class="crt-chin-hint">CLICK A FOLDER ON SCREEN</span>
+          </div>
+          <div class="crt-chin-controls">
+            <button type="button" class="crt-hw-btn" id="pgCrtToggle" aria-pressed="true" title="Toggle CRT scanlines">SCANLINES</button>
+            <button type="button" class="crt-hw-btn" id="crtFullToggle" aria-pressed="false" title="Expand CRT screen">ZOOM</button>
+            <span class="crt-led is-on" id="crtPowerLed" aria-hidden="true"></span>
+            <button type="button" class="crt-power-btn" id="crtPowerBtn" title="CRT Power Switch" aria-label="Toggle CRT monitor power">⏻</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sculpted CRT Pedestal Neck & Base -->
+      <div class="crt-stand" aria-hidden="true">
+        <div class="crt-neck"></div>
+        <div class="crt-base"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- PHOTO LIGHTBOX DIALOG -->
+  <dialog class="pg-lightbox" id="pgLightbox" aria-label="Photo viewer">
+    <div class="pg-lbx-inner" id="pgLightboxBody"></div>
+  </dialog>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

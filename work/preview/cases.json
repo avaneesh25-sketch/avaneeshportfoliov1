@@ -1,0 +1,67 @@
+{
+  "headline": "I build things that move.",
+  "lede": "Engineer, builder, and operator. The monitor holds the work: automation, a campus coffee venture, a storefront, and hands-on hardware.",
+  "email": "avaneeshpramod25@gmail.com",
+  "sourceLabel": "03 / SELECTED WORK — FROM CURRENT RESUME",
+  "resumes": [
+    { "label": "Product résumé", "href": "content/work/product-resume.pdf" },
+    { "label": "Founder's office résumé", "href": "content/work/founders-office-resume.pdf" }
+  ],
+  "cases": [
+    {
+      "slug": "yokogawa",
+      "title": "Yokogawa",
+      "role": "Engineering and operations",
+      "summary": "Process safety, automation, client requirements and cross-functional delivery.",
+      "metric": "20%",
+      "metricLabel": "handover cycle-time reduction",
+      "bullets": [
+        "20% reduction in project handover cycle time.",
+        "Parallel delivery across two client projects.",
+        "First-pass FAT approval with zero rework.",
+        "Zero-defect commissioning across two international refinery deployments.",
+        "Graduate Engineer Trainee offer converted after a six-month evaluation."
+      ]
+    },
+    {
+      "slug": "coffee-koffee",
+      "title": "Coffee Koffee",
+      "role": "Campus venture",
+      "summary": "A campus coffee venture built through sourcing, pricing and customer feedback.",
+      "metric": "0→50",
+      "metricLabel": "cups/day",
+      "bullets": [
+        "Scaled from 0 to 50 cups/day.",
+        "Managed sourcing, pricing and customer-specific recipes.",
+        "Used direct customer feedback to drive repeat demand."
+      ]
+    },
+    {
+      "slug": "7-senses",
+      "title": "7 Senses",
+      "role": "Storefront and growth",
+      "summary": "Storefront, catalogue, suppliers, Meta ads and conversion experiments.",
+      "metric": "1K+",
+      "metricLabel": "storefront users",
+      "bullets": [
+        "Coordinated 10+ suppliers and built a 30+ SKU catalogue.",
+        "Storefront launch reached 1,000+ users within three months.",
+        "Owned UX, listings and payment integration.",
+        "Optimized Meta Ads creatives and targeting."
+      ]
+    },
+    {
+      "slug": "hardware",
+      "title": "Hardware builds",
+      "role": "Product discovery",
+      "summary": "Wearable bio-tracker, therapeutic exoskeleton and Tesla turbine prototypes.",
+      "metric": "3",
+      "metricLabel": "hands-on builds",
+      "bullets": [
+        "Wearable bio-tracker: led four people, tracked heart rate, SpO2 and fatigue; research with 15 athletes.",
+        "Therapeutic exercise exoskeleton: led five people and translated physiotherapist interviews into specifications.",
+        "Tesla turbine: built a working prototype and checked fluid-dynamics calculations against predicted performance."
+      ]
+    }
+  ]
+}

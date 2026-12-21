@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yokogawa · Work · Avaneesh Pramod</title>
+  <link rel="stylesheet" href="../work.css">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        var seen = sessionStorage.getItem("work-preview-seen") === "1";
+        if (seen && q.get("entry") !== "takeover") document.documentElement.classList.add("work-skip-enter");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-work-view="case" data-case="yokogawa">
+  <div class="work-power" aria-hidden="true"></div>
+  <div id="work-app"><main class="work-main"><p class="work-kicker">Opening the monitor…</p></main></div>
+  <script src="../work.js"></script>
+</body>
+</html>

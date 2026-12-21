@@ -1,0 +1,228 @@
+:root {
+  --ink: #241c16;
+  --paper: #f4ecdf;
+  --paper-2: #e7dccb;
+  --line: #d3c4ae;
+  --muted: #6f6256;
+  --walnut: #16120f;
+  --glow: #f7f1e6;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--walnut);
+  color: var(--ink);
+  font: 17px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  padding: clamp(10px, 2vw, 22px);
+}
+
+a { color: inherit; }
+
+.work-power {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #000;
+  pointer-events: none;
+  animation: work-on 0.7s ease forwards;
+}
+
+html.work-skip-enter .work-power { animation: none; opacity: 0; }
+
+@keyframes work-on {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-power { animation: none; opacity: 0; }
+}
+
+#work-app { min-height: calc(100vh - 44px); }
+
+.work-screen {
+  min-height: calc(100vh - 44px);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 244, 220, 0.7), transparent 28%),
+    var(--paper);
+  border: 1px solid #3a3128;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.work-bar {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px clamp(16px, 3vw, 36px);
+  border-bottom: 1px solid var(--line);
+  background: rgba(244, 236, 223, 0.92);
+}
+
+.work-mark {
+  text-decoration: none;
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.work-mark span {
+  display: block;
+  margin-top: 2px;
+  font: 500 10px/1 ui-monospace, "Cascadia Mono", monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.work-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.work-nav a,
+.work-exit,
+.work-links a,
+.work-mail {
+  text-decoration: none;
+  border: 1px solid #b7a48c;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--ink);
+  font: 13px/1.2 "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.work-nav a[aria-current="page"],
+.work-links a:first-child {
+  background: var(--ink);
+  color: var(--glow);
+  border-color: var(--ink);
+}
+
+.work-exit { background: var(--glow); }
+
+.work-nav a:focus-visible,
+.work-exit:focus-visible,
+.work-links a:focus-visible,
+.work-mail:focus-visible,
+.work-card:focus-visible,
+.work-mark:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.work-main { padding: clamp(22px, 4vw, 56px); }
+
+.work-kicker,
+.work-metric-label,
+.work-note,
+.work-card small,
+.work-index {
+  font: 500 11px/1.4 ui-monospace, "Cascadia Mono", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.work-kicker a { color: var(--ink); }
+
+h1 {
+  margin: 10px 0 12px;
+  max-width: 14ch;
+  font: 400 clamp(42px, 7vw, 84px)/0.96 Georgia, "Iowan Old Style", serif;
+}
+
+.work-lede {
+  max-width: 62ch;
+  margin: 0 0 28px;
+  color: #3d342c;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+  padding: 20px;
+  text-decoration: none;
+  background: rgba(255, 252, 247, 0.55);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.work-card:hover { background: #fffaf3; }
+
+.work-metric {
+  margin: 8px 0 4px;
+  font: 400 clamp(36px, 4vw, 54px)/1 Georgia, serif;
+}
+
+.work-card h2 {
+  margin: 16px 0 6px;
+  font: 400 28px/1.1 Georgia, serif;
+}
+
+.work-card p { margin: 0; color: #3f352d; }
+
+.work-more { margin-top: auto; padding-top: 18px; font-size: 13px; }
+
+.work-credentials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.work-credentials h2 {
+  width: 100%;
+  margin: 0 0 4px;
+  font: 400 28px Georgia, serif;
+}
+
+.work-links, .work-case-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.work-mail { margin-left: auto; }
+
+.work-note { margin: 22px 0 0; }
+
+.work-case h1 { max-width: 16ch; }
+
+.work-case ul {
+  max-width: 68ch;
+  margin: 0 0 28px;
+  padding-left: 18px;
+}
+
+.work-case li { margin: 8px 0; }
+
+.work-status { margin: 8px 0 0; min-height: 1.4em; }
+
+@media (max-width: 800px) {
+  .work-bar { align-items: flex-start; flex-wrap: wrap; }
+  .work-nav { margin-left: 0; order: 3; }
+  .work-grid { grid-template-columns: 1fr; }
+  .work-mail { margin-left: 0; }
+  h1 { max-width: none; }
+}
