@@ -1,0 +1,610 @@
+{
+  "fps": 30,
+  "sourceMarkers": {
+    "WORK_TAKEOVER": 794,
+    "WORK_RETURN": 806,
+    "PLAY_TAKEOVER": 1392
+  },
+  "clips": [
+    {
+      "path": "v17/media/desktop/chair0.mp4",
+      "bytes": 3324870,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "5.000000",
+      "nb_frames": "150"
+    },
+    {
+      "path": "v17/media/desktop/chair1.mp4",
+      "bytes": 3322645,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "5.000000",
+      "nb_frames": "150"
+    },
+    {
+      "path": "v17/media/desktop/chair2.mp4",
+      "bytes": 3320638,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "5.000000",
+      "nb_frames": "150"
+    },
+    {
+      "path": "v17/media/desktop/chair3.mp4",
+      "bytes": 3335083,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "5.000000",
+      "nb_frames": "150"
+    },
+    {
+      "path": "v17/media/desktop/chair4.mp4",
+      "bytes": 3325649,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "5.000000",
+      "nb_frames": "150"
+    },
+    {
+      "path": "v17/media/desktop/coffee.mp4",
+      "bytes": 7253901,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "6.833333",
+      "nb_frames": "205"
+    },
+    {
+      "path": "v17/media/desktop/crt.mp4",
+      "bytes": 12165374,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "14.166667",
+      "nb_frames": "425"
+    },
+    {
+      "path": "v17/media/desktop/desk.mp4",
+      "bytes": 271280,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "duration": "2.000000",
+      "nb_frames": "60"
+    },
+    {
+      "path": "v17/media/desktop/direct.mp4",
+      "bytes": 12500682,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "15.200000",
+      "nb_frames": "456"
+    },
+    {
+      "path": "v17/media/desktop/file0.mp4",
+      "bytes": 2185698,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "3.233333",
+      "nb_frames": "97"
+    },
+    {
+      "path": "v17/media/desktop/file1.mp4",
+      "bytes": 2175868,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "3.233333",
+      "nb_frames": "97"
+    },
+    {
+      "path": "v17/media/desktop/file2.mp4",
+      "bytes": 2220447,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "3.233333",
+      "nb_frames": "97"
+    },
+    {
+      "path": "v17/media/desktop/file3.mp4",
+      "bytes": 2184797,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "3.233333",
+      "nb_frames": "97"
+    },
+    {
+      "path": "v17/media/desktop/file4.mp4",
+      "bytes": 2197629,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "3.233333",
+      "nb_frames": "97"
+    },
+    {
+      "path": "v17/media/desktop/idle.mp4",
+      "bytes": 312299,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "duration": "4.266667",
+      "nb_frames": "128"
+    },
+    {
+      "path": "v17/media/desktop/load0.mp4",
+      "bytes": 2510310,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "4.200000",
+      "nb_frames": "126"
+    },
+    {
+      "path": "v17/media/desktop/load1.mp4",
+      "bytes": 2507760,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "4.200000",
+      "nb_frames": "126"
+    },
+    {
+      "path": "v17/media/desktop/load2.mp4",
+      "bytes": 2549565,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "4.200000",
+      "nb_frames": "126"
+    },
+    {
+      "path": "v17/media/desktop/load3.mp4",
+      "bytes": 2515298,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "4.200000",
+      "nb_frames": "126"
+    },
+    {
+      "path": "v17/media/desktop/load4.mp4",
+      "bytes": 2525566,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "4.200000",
+      "nb_frames": "126"
+    },
+    {
+      "path": "v17/media/desktop/monitor.mp4",
+      "bytes": 2598881,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "2.700000",
+      "nb_frames": "81"
+    },
+    {
+      "path": "v17/media/desktop/skip.mp4",
+      "bytes": 365484,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "duration": "2.800000",
+      "nb_frames": "84"
+    },
+    {
+      "path": "v17/media/desktop/spin0.mp4",
+      "bytes": 229783,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "1.800000",
+      "nb_frames": "54"
+    },
+    {
+      "path": "v17/media/desktop/spin1.mp4",
+      "bytes": 227907,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "1.800000",
+      "nb_frames": "54"
+    },
+    {
+      "path": "v17/media/desktop/spin2.mp4",
+      "bytes": 230995,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "1.800000",
+      "nb_frames": "54"
+    },
+    {
+      "path": "v17/media/desktop/spin3.mp4",
+      "bytes": 230611,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "1.800000",
+      "nb_frames": "54"
+    },
+    {
+      "path": "v17/media/desktop/spin4.mp4",
+      "bytes": 229465,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "1.800000",
+      "nb_frames": "54"
+    },
+    {
+      "path": "v17/media/desktop/studio.mp4",
+      "bytes": 453113,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "duration": "3.200000",
+      "nb_frames": "96"
+    },
+    {
+      "path": "v17/media/desktop/typing.mp4",
+      "bytes": 2173396,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "4.333333",
+      "nb_frames": "130"
+    },
+    {
+      "path": "v17/media/desktop/zombie-walk.mp4",
+      "bytes": 8405751,
+      "codec_name": "h264",
+      "width": 1152,
+      "height": 648,
+      "avg_frame_rate": "30/1",
+      "duration": "5.300000",
+      "nb_frames": "159"
+    },
+    {
+      "path": "v17/media/mobile/chair0.mp4",
+      "bytes": 1884289,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "5.000000",
+      "nb_frames": "150"
+    },
+    {
+      "path": "v17/media/mobile/chair1.mp4",
+      "bytes": 1880388,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "5.000000",
+      "nb_frames": "150"
+    },
+    {
+      "path": "v17/media/mobile/chair2.mp4",
+      "bytes": 1879866,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "5.000000",
+      "nb_frames": "150"
+    },
+    {
+      "path": "v17/media/mobile/chair3.mp4",
+      "bytes": 1887704,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "5.000000",
+      "nb_frames": "150"
+    },
+    {
+      "path": "v17/media/mobile/chair4.mp4",
+      "bytes": 1889338,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "5.000000",
+      "nb_frames": "150"
+    },
+    {
+      "path": "v17/media/mobile/coffee.mp4",
+      "bytes": 1893593,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "6.833008",
+      "nb_frames": "205"
+    },
+    {
+      "path": "v17/media/mobile/crt.mp4",
+      "bytes": 3187203,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "14.166667",
+      "nb_frames": "425"
+    },
+    {
+      "path": "v17/media/mobile/desk.mp4",
+      "bytes": 137962,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "2.000000",
+      "nb_frames": "60"
+    },
+    {
+      "path": "v17/media/mobile/direct.mp4",
+      "bytes": 3201604,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "15.200000",
+      "nb_frames": "456"
+    },
+    {
+      "path": "v17/media/mobile/file0.mp4",
+      "bytes": 659730,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "3.233333",
+      "nb_frames": "97"
+    },
+    {
+      "path": "v17/media/mobile/file1.mp4",
+      "bytes": 652012,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "3.233333",
+      "nb_frames": "97"
+    },
+    {
+      "path": "v17/media/mobile/file2.mp4",
+      "bytes": 669283,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "3.233333",
+      "nb_frames": "97"
+    },
+    {
+      "path": "v17/media/mobile/file3.mp4",
+      "bytes": 652659,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "3.233333",
+      "nb_frames": "97"
+    },
+    {
+      "path": "v17/media/mobile/file4.mp4",
+      "bytes": 657675,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "3.233333",
+      "nb_frames": "97"
+    },
+    {
+      "path": "v17/media/mobile/idle.mp4",
+      "bytes": 160383,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "4.266667",
+      "nb_frames": "128"
+    },
+    {
+      "path": "v17/media/mobile/load0.mp4",
+      "bytes": 776613,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "4.200000",
+      "nb_frames": "126"
+    },
+    {
+      "path": "v17/media/mobile/load1.mp4",
+      "bytes": 769103,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "4.200000",
+      "nb_frames": "126"
+    },
+    {
+      "path": "v17/media/mobile/load2.mp4",
+      "bytes": 789746,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "4.200000",
+      "nb_frames": "126"
+    },
+    {
+      "path": "v17/media/mobile/load3.mp4",
+      "bytes": 773012,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "4.200000",
+      "nb_frames": "126"
+    },
+    {
+      "path": "v17/media/mobile/load4.mp4",
+      "bytes": 777653,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "4.200000",
+      "nb_frames": "126"
+    },
+    {
+      "path": "v17/media/mobile/monitor.mp4",
+      "bytes": 651684,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "2.700000",
+      "nb_frames": "81"
+    },
+    {
+      "path": "v17/media/mobile/skip.mp4",
+      "bytes": 184906,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "2.800000",
+      "nb_frames": "84"
+    },
+    {
+      "path": "v17/media/mobile/spin0.mp4",
+      "bytes": 98750,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "1.800000",
+      "nb_frames": "54"
+    },
+    {
+      "path": "v17/media/mobile/spin1.mp4",
+      "bytes": 98404,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "1.800000",
+      "nb_frames": "54"
+    },
+    {
+      "path": "v17/media/mobile/spin2.mp4",
+      "bytes": 99610,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "1.800000",
+      "nb_frames": "54"
+    },
+    {
+      "path": "v17/media/mobile/spin3.mp4",
+      "bytes": 97360,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "1.800000",
+      "nb_frames": "54"
+    },
+    {
+      "path": "v17/media/mobile/spin4.mp4",
+      "bytes": 98770,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "1.800000",
+      "nb_frames": "54"
+    },
+    {
+      "path": "v17/media/mobile/studio.mp4",
+      "bytes": 237193,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "3.200000",
+      "nb_frames": "96"
+    },
+    {
+      "path": "v17/media/mobile/typing.mp4",
+      "bytes": 610121,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "avg_frame_rate": "30/1",
+      "duration": "4.333333",
+      "nb_frames": "130"
+    },
+    {
+      "path": "v17/media/mobile/zombie-walk.mp4",
+      "bytes": 2666729,
+      "codec_name": "h264",
+      "width": 768,
+      "height": 432,
+      "avg_frame_rate": "30/1",
+      "duration": "5.300000",
+      "nb_frames": "159"
+    }
+  ]
+}

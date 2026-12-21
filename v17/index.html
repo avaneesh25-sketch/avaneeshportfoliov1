@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avaneesh Pramod · Studio</title><link rel="icon" href="/v17/mark.svg"><link rel="stylesheet" href="/v17/vinyl/deck.css"><link rel="preload" href="/v17/opening.webp" as="image"><link rel="stylesheet" href="/v17/menu.css"></head>
+<body class="entrance"><main>
+<video id="film" poster="/v17/opening.webp" playsinline muted></video>
+<nav id="menu" aria-label="Choose your journey">
+<div class="identity">Avaneesh Pramod</div>
+<button data-route="studio"><span>Go to Studio</span><small>Vinyl · Work · Play</small></button>
+<button data-route="desk"><span>Go to Workstation</span><small>Work · Play</small></button>
+<button data-route="skip"><span>Skip to Portfolio</span><small>Work</small></button>
+</nav><header><a href="/" aria-label="Studio entrance"><img width="44" src="/v17/mark.svg" alt=""></a><span>Studio &nbsp; / &nbsp; Listening room</span><a href="/work/">Skip to Work ↗</a></header>
+<section id="rack" hidden>
+<div id="carousel"><button id="prev" aria-label="Previous record">←</button><button id="sleeve" aria-label="Play selected record"><img id="art" draggable="false" alt=""></button><button id="next" aria-label="Next record">→</button></div>
+<div aria-live="polite"><small id="number"></small><h1 id="track"></h1><p id="artist"></p></div>
+<button id="drop">Play record</button>
+</section>
+<div id="transport" hidden><button id="change">Change record</button><button id="mute">Mute</button><input type="range" min="0" max="100" value="68" aria-label="Volume" id="volume"></div>
+<footer><output id="message" aria-live="polite"></output><button id="go">Continue to Work ↗</button></footer>
+</main><audio id="audio" preload="none"></audio><button hidden id="toggle"></button><script type="module" src="/v17/studio.js"></script></body></html>

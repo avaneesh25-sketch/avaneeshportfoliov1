@@ -1,0 +1,22 @@
+body{background:#100e0b}body:not(.listening) header,body:not(.listening) footer,body:not(.listening) #transport{display:none}
+body:not(.listening) main:before{background:none}
+.entrance main:before{background:linear-gradient(90deg,#0c08057a,transparent 60%)!important}
+#menu{position:absolute;left:7vw;top:50%;transform:translateY(-50%);width:clamp(280px,27vw,380px);transition:opacity .45s,filter .45s}
+#menu.leaving{opacity:0;filter:blur(6px)}
+.identity{font:normal clamp(28px,2.75vw,43px) Georgia,serif;color:#f8e8cd;margin:0 0 32px;text-shadow:0 2px 12px #160d08}
+#menu button{width:100%;border:1px solid #dac5a858;background:linear-gradient(100deg,#17100888,#261d143b);border-radius:3px;margin:0 0 12px;padding:16px 21px;text-align:left;backdrop-filter:blur(6px);transition:background .2s,border-color .25s,transform .25s}
+#menu button span{display:block;font:22px Georgia,serif}
+#menu button small{display:block;font:10px system-ui;letter-spacing:.15em;color:#d3c2a7;margin-top:5px}
+#menu button:is(:hover,:focus-visible){border-color:#efc47e;transform:translateX(5px);color:#ffe3ab;background:#6c4d263d;outline:1px solid #ffc56a30;outline-offset:3px}
+iframe{transition:opacity .38s;background:#090909}
+.inside #toggle{bottom:14px;left:12px;font-size:11px;padding:7px 10px;max-width:28vw}
+.cinematic video{object-fit:contain}
+@media(max-aspect-ratio:1/1){.entrance video{height:59%;object-fit:cover;object-position:80% center}.entrance main:before{background:linear-gradient(0deg,#100e0b 41%,transparent 55%)!important}
+#menu{width:86%;top:auto;bottom:3svh;transform:none}.identity{font-size:26px;margin-bottom:13px}#menu button{padding:1.3svh 16px;margin-bottom:7px}#menu button span{font-size:19px}#menu button small{margin-top:2px;font-size:9px}}
+@media(max-height:510px) and (orientation:landscape){#menu{width:34vw;left:5vw}#menu button{padding:8px 12px;margin-bottom:6px}#menu button span{font-size:17px}.identity{font-size:21px;margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.entrance main{background:url(/v17/opening.webp) center/cover no-repeat;isolation:isolate}
+.entrance main:before{z-index:0;pointer-events:none}
+.entrance #menu{z-index:1}
+@media(max-aspect-ratio:1/1){.entrance main{background:#100e0b url(/v17/opening.webp) 80% top/auto 59% no-repeat}}
