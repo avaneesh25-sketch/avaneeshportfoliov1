@@ -77,16 +77,6 @@
       "nb_frames": "425"
     },
     {
-      "path": "v17/media/desktop/desk.mp4",
-      "bytes": 271280,
-      "codec_name": "h264",
-      "width": 1280,
-      "height": 720,
-      "avg_frame_rate": "30/1",
-      "duration": "2.000000",
-      "nb_frames": "60"
-    },
-    {
       "path": "v17/media/desktop/direct.mp4",
       "bytes": 12500682,
       "codec_name": "h264",
@@ -145,16 +135,6 @@
       "avg_frame_rate": "30/1",
       "duration": "3.233333",
       "nb_frames": "97"
-    },
-    {
-      "path": "v17/media/desktop/idle.mp4",
-      "bytes": 312299,
-      "codec_name": "h264",
-      "width": 1280,
-      "height": 720,
-      "avg_frame_rate": "30/1",
-      "duration": "4.266667",
-      "nb_frames": "128"
     },
     {
       "path": "v17/media/desktop/load0.mp4",
@@ -217,14 +197,44 @@
       "nb_frames": "81"
     },
     {
-      "path": "v17/media/desktop/skip.mp4",
-      "bytes": 365484,
+      "path": "v17/media/desktop/react-desk.mp4",
+      "bytes": 812166,
       "codec_name": "h264",
-      "width": 1280,
-      "height": 720,
+      "width": 1920,
+      "height": 1080,
       "avg_frame_rate": "30/1",
-      "duration": "2.800000",
-      "nb_frames": "84"
+      "duration": "1.600000",
+      "nb_frames": "48"
+    },
+    {
+      "path": "v17/media/desktop/react-skip.mp4",
+      "bytes": 886995,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "1.700000",
+      "nb_frames": "51"
+    },
+    {
+      "path": "v17/media/desktop/react-studio.mp4",
+      "bytes": 929434,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "1.800000",
+      "nb_frames": "54"
+    },
+    {
+      "path": "v17/media/desktop/rest.mp4",
+      "bytes": 1255737,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "2.400000",
+      "nb_frames": "72"
     },
     {
       "path": "v17/media/desktop/spin0.mp4",
@@ -277,14 +287,24 @@
       "nb_frames": "54"
     },
     {
-      "path": "v17/media/desktop/studio.mp4",
-      "bytes": 453113,
+      "path": "v17/media/desktop/turn-desk.mp4",
+      "bytes": 3049130,
       "codec_name": "h264",
-      "width": 1280,
-      "height": 720,
+      "width": 1920,
+      "height": 1080,
       "avg_frame_rate": "30/1",
-      "duration": "3.200000",
-      "nb_frames": "96"
+      "duration": "2.233333",
+      "nb_frames": "67"
+    },
+    {
+      "path": "v17/media/desktop/turn-studio.mp4",
+      "bytes": 3065169,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "2.233333",
+      "nb_frames": "67"
     },
     {
       "path": "v17/media/desktop/typing.mp4",
@@ -298,10 +318,10 @@
     },
     {
       "path": "v17/media/desktop/zombie-walk.mp4",
-      "bytes": 8405751,
+      "bytes": 12569616,
       "codec_name": "h264",
-      "width": 1152,
-      "height": 648,
+      "width": 1920,
+      "height": 1080,
       "avg_frame_rate": "30/1",
       "duration": "5.300000",
       "nb_frames": "159"
@@ -377,16 +397,6 @@
       "nb_frames": "425"
     },
     {
-      "path": "v17/media/mobile/desk.mp4",
-      "bytes": 137962,
-      "codec_name": "h264",
-      "width": 960,
-      "height": 540,
-      "avg_frame_rate": "30/1",
-      "duration": "2.000000",
-      "nb_frames": "60"
-    },
-    {
       "path": "v17/media/mobile/direct.mp4",
       "bytes": 3201604,
       "codec_name": "h264",
@@ -445,16 +455,6 @@
       "avg_frame_rate": "30/1",
       "duration": "3.233333",
       "nb_frames": "97"
-    },
-    {
-      "path": "v17/media/mobile/idle.mp4",
-      "bytes": 160383,
-      "codec_name": "h264",
-      "width": 960,
-      "height": 540,
-      "avg_frame_rate": "30/1",
-      "duration": "4.266667",
-      "nb_frames": "128"
     },
     {
       "path": "v17/media/mobile/load0.mp4",
@@ -517,14 +517,44 @@
       "nb_frames": "81"
     },
     {
-      "path": "v17/media/mobile/skip.mp4",
-      "bytes": 184906,
+      "path": "v17/media/mobile/react-desk.mp4",
+      "bytes": 356645,
       "codec_name": "h264",
-      "width": 960,
-      "height": 540,
+      "width": 1280,
+      "height": 720,
       "avg_frame_rate": "30/1",
-      "duration": "2.800000",
-      "nb_frames": "84"
+      "duration": "1.600000",
+      "nb_frames": "48"
+    },
+    {
+      "path": "v17/media/mobile/react-skip.mp4",
+      "bytes": 382232,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "duration": "1.700000",
+      "nb_frames": "51"
+    },
+    {
+      "path": "v17/media/mobile/react-studio.mp4",
+      "bytes": 422796,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "duration": "1.800000",
+      "nb_frames": "54"
+    },
+    {
+      "path": "v17/media/mobile/rest.mp4",
+      "bytes": 510759,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "duration": "2.400000",
+      "nb_frames": "72"
     },
     {
       "path": "v17/media/mobile/spin0.mp4",
@@ -577,14 +607,24 @@
       "nb_frames": "54"
     },
     {
-      "path": "v17/media/mobile/studio.mp4",
-      "bytes": 237193,
+      "path": "v17/media/mobile/turn-desk.mp4",
+      "bytes": 1330952,
       "codec_name": "h264",
-      "width": 960,
-      "height": 540,
+      "width": 1280,
+      "height": 720,
       "avg_frame_rate": "30/1",
-      "duration": "3.200000",
-      "nb_frames": "96"
+      "duration": "2.233333",
+      "nb_frames": "67"
+    },
+    {
+      "path": "v17/media/mobile/turn-studio.mp4",
+      "bytes": 1337505,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "duration": "2.233333",
+      "nb_frames": "67"
     },
     {
       "path": "v17/media/mobile/typing.mp4",
@@ -598,10 +638,10 @@
     },
     {
       "path": "v17/media/mobile/zombie-walk.mp4",
-      "bytes": 2666729,
+      "bytes": 4685548,
       "codec_name": "h264",
-      "width": 768,
-      "height": 432,
+      "width": 1280,
+      "height": 720,
       "avg_frame_rate": "30/1",
       "duration": "5.300000",
       "nb_frames": "159"

@@ -1,3 +1,5 @@
+import {hints,rackGestures} from './gestures.js'
+import {bindEntrance} from './entrance.js'
 import {media,quiet,release} from '/v17/media.js'
 const $=id=>document.getElementById(id)
 const film=$('film'), audio=$('audio'), rack=$('rack'), msg=$('message'), controls=$('transport'),toggle=$('toggle'),go=$('go')
@@ -5,14 +7,14 @@ const tracks=[{"artist": "Billy Joel", "track": "Vienna", "album": "The Stranger
 let index=0,state='',cancel,frame,context
 audio.volume=.68
 function mode(next){
- state=next
+ state=next;document.body.dataset.phase=next
  rack.hidden=next!=='browse'
  controls.hidden=next!=='play'
- toggle.hidden=!['play','pages'].includes(next)||!audio.hasAttribute('src')
+ toggle.hidden=!['play','pages'].includes(next)&&!(next==='cinema'&&audio.paused)||!audio.hasAttribute('src')
  document.body.classList.toggle('travel',next==='walk'||next==='back')
  go.textContent=next==='walk'?'Skip walk →':next==='back'?'Skip to Work ↗':'Continue to Work ↗'
  go.hidden=next!=='play'
- msg.textContent=next==='browse'?'Swipe or use ← → to browse':''
+ msg.textContent=''
 }
 function choose(delta){
  if(state!=='browse')return
@@ -33,7 +35,7 @@ function holdLastFrame(){
  still.width=film.videoWidth;still.height=film.videoHeight
  still.getContext('2d').drawImage(film,0,0)
  const style=getComputedStyle(film)
- Object.assign(still.style,{position:'fixed',inset:'0',width:style.width,height:style.height,objectFit:style.objectFit,objectPosition:style.objectPosition,pointerEvents:'none',zIndex:'-1',background:'#100e0b'})
+ Object.assign(still.style,{position:'fixed',inset:'0',top:style.top,transform:style.transform,maskImage:style.maskImage,width:style.width,height:style.height,objectFit:style.objectFit,objectPosition:style.objectPosition,pointerEvents:'none',zIndex:'-1',background:'#100e0b'})
  film.after(still)
  return ()=>{still.animate([{opacity:1},{opacity:0}],{duration:175,fill:'forwards'});setTimeout(()=>still.remove(),195)}
 }
@@ -54,6 +56,23 @@ function clip(name,loop=false,start=0){
    if(start)film.currentTime=start
    film.play().catch(done)
   }
+  if(name.startsWith('turn-')){
+   const adapt=()=>{
+    if(state!=='reaction'||!Number.isFinite(film.duration))return
+    const remaining=film.duration-film.currentTime
+    if(remaining<2.2){
+     const t=Math.min(1,Math.max(0,(2.2-remaining)/1.75))
+     const k=t*t*(3-2*t)
+     film.style.objectPosition=(59-9*k)+'% center'
+     if(matchMedia('(max-aspect-ratio:6/5)').matches){
+      film.style.height=(Math.min(innerWidth*1.1,innerHeight)*(1-k)+innerWidth*9/16*k)+'px'
+      film.style.maskImage='linear-gradient(transparent,black '+(13*(1-k))+'%,black '+(87+13*k)+'%,transparent)'
+     }
+    }
+    if(!film.ended)requestAnimationFrame(adapt)
+   }
+   film.addEventListener('playing',adapt,{once:true})
+  }
   stall();film.removeAttribute('poster');film.src=media(name)
  })
 }
@@ -65,15 +84,18 @@ function update(){
  }
 }
 audio.onpause=audio.onplay=update
-function play(){audio.play().catch(()=>{msg.textContent='Tap Play to start audio';update()})}
+function play(){audio.play().catch(()=>{toggle.hidden=false;msg.textContent='Tap Play to start audio';update()})}
 toggle.onclick=()=>audio.paused?play():audio.pause()
 $('mute').onclick=()=>{audio.muted=!audio.muted;$('mute').textContent=audio.muted?'Unmute':'Mute'}
 $('volume').oninput=e=>{audio.volume=Number(e.target.value)/100}
-async function load(){
+let loadId=0
+async function load(advance=false){
  if(state!=='browse')return
+ const id=++loadId
  mode('load')
  audio.src=tracks[index].url;audio.load()
- try{context??=new AudioContext();await context.resume()}catch{}
+ try{context??=new AudioContext();context.resume().catch(()=>{})}catch{}
+ try{audio.play().catch(()=>{});audio.pause()}catch{}
  await clip('load'+index)
  if(state!=='load')return
  if(context?.state==='running'&&!audio.muted){
@@ -83,34 +105,35 @@ async function load(){
   const needle=context.createBufferSource();needle.buffer=b;needle.connect(context.destination);needle.start()
  }
  mode('play');update();play()
+ if(advance)setTimeout(()=>{if(id===loadId&&state==='play')onward()},900)
  if(!quiet()){await clip('spin'+index,true);if(state==='play')update()}
 }
-$('drop').onclick=$('sleeve').onclick=load
+$('drop').onclick=$('sleeve').onclick=()=>load()
 $('prev').onclick=()=>choose(-1);$('next').onclick=()=>choose(1)
-$('change').onclick=async()=>{
+$('change').onclick=()=>changeRecord()
+async function changeRecord(dir=0){
  if(state!=='play')return
  mode('file');audio.pause();cancel?.();await clip('file'+index)
- audio.removeAttribute('src');audio.load();browse()
+ audio.removeAttribute('src');audio.load();browse();if(dir)choose(dir)
 }
 const menu=$('menu'), stage=document.querySelector('main')
 let destination='',seq=0
 function startMenu(){
- menu.inert=false;mode('entrance')
- if(!quiet()&&!navigator.connection?.saveData)requestAnimationFrame(()=>{if(state==='entrance')clip('idle',true)})
+ mode('entrance')
+ bindEntrance({menu,stage,film,confirm:chooseRoute})
+ if(!quiet()&&!navigator.connection?.saveData)requestAnimationFrame(()=>{if(state==='entrance'&&!document.querySelector('.performance.visible'))clip('rest',true)})
 }
 async function chooseRoute(route){
  if(state!=='entrance')return
- mode('reaction');cancel?.();menu.inert=true
- menu.classList.add('leaving')
- await clip(route)
- menu.hidden=true;document.body.className='cinematic'
+ mode('reaction');cancel?.()
+ if(route!=='skip')await clip('turn-'+route)
+ menu.hidden=true;document.body.className='cinematic';film.removeAttribute('style')
  if(route==='skip')return pages('work')
  if(route==='studio'){
   mode('walk');await clip('zombie-walk');browse();return
  }
  await clip('direct');await workstation()
 }
-for(const button of menu.querySelectorAll('button'))button.onclick=()=>chooseRoute(button.dataset.route)
 async function workstation(){
  mode('cinema')
  await clip('typing')
@@ -164,21 +187,20 @@ window.addEventListener('message',async e=>{
 })
 
 go.onclick=onward
-let origin
-document.querySelector('main').addEventListener('touchstart',e=>{origin=e.target.closest('input')?null:e.touches[0]},{passive:true})
-document.querySelector('main').addEventListener('touchend',e=>{
- if(!origin)return
- const dx=e.changedTouches[0].clientX-origin.clientX,dy=e.changedTouches[0].clientY-origin.clientY
- if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy))choose(dx<0?1:-1)
- else if(dy< -75&&['play','browse'].includes(state))onward()
- origin=null
-},{passive:true})
-addEventListener('keydown',e=>{
- if(e.target.matches('input'))return
- if(e.key==='ArrowLeft')choose(-1)
- if(e.key==='ArrowRight')choose(1)
- if(e.key==='Enter'&&e.target===document.body)load()
- if(e.key==='ArrowUp'&&['play','browse'].includes(state))onward()
-})
 
+function advance(){
+ if(state==='browse')load(true)
+ else if(state==='play')onward()
+}
+hints()
+rackGestures({stage,status:()=>state,browse:choose,advance,change:changeRecord})
+addEventListener('keydown',e=>{
+ if(!['browse','play'].includes(state)||e.target.matches('input')||e.repeat)return
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){
+  const dir=e.key==='ArrowRight'?1:-1
+  if(state==='browse')choose(dir)
+  else changeRecord(dir)
+ }else if(e.key==='ArrowDown')advance()
+ else if(e.key==='Enter'&&e.target===document.body)load()
+})
 startMenu()

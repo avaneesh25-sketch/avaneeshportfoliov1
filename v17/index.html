@@ -1,18 +1,18 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avaneesh Pramod · Studio</title><link rel="icon" href="/v17/mark.svg"><link rel="stylesheet" href="/v17/vinyl/deck.css"><link rel="preload" href="/v17/opening.webp" as="image"><link rel="stylesheet" href="/v17/menu.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Avaneesh Pramod · Studio</title><link rel="icon" href="/v17/mark.svg"><link rel="stylesheet" href="/v17/vinyl/deck.css"><link rel="preload" href="/v17/rest.webp" as="image"><link rel="stylesheet" href="/v17/menu.css"></head>
 <body class="entrance"><main>
-<video id="film" poster="/v17/opening.webp" playsinline muted></video>
-<nav inert id="menu" aria-label="Choose your journey">
+<video id="film" poster="/v17/rest.webp" playsinline muted></video>
+<nav inert id="menu" aria-describedby="instructions" aria-label="Choose your journey">
 <div class="identity">Avaneesh Pramod</div>
 <button data-route="studio"><span>Go to Studio</span><small>Vinyl · Work · Play</small></button>
 <button data-route="desk"><span>Go to Workstation</span><small>Work · Play</small></button>
 <button data-route="skip"><span>Skip to Portfolio</span><small>Work</small></button>
-</nav><header><a href="/" aria-label="Studio entrance"><img width="44" src="/v17/mark.svg" alt=""></a><span>Studio &nbsp; / &nbsp; Listening room</span><a href="/work/">Skip to Work ↗</a></header>
+<div id="instructions"><span class="mouse"><svg class="gesture" aria-hidden="true" viewBox="0 0 24 25"><rect x="5" y="2" width="14" height="21" rx="7"/><path class="pulse" d="M12 6v4"/></svg>Scroll to preview<br>Click to enter</span><span class="touch"><svg class="gesture" aria-hidden="true" viewBox="0 0 24 25"><path d="M7 22l-4-6q-1-3 2-2l3 2V7a2 2 0 014 0v6-2q3-1 4 1 5 0 4 5l-1 5"/><path class="pulse" d="M16 6l3-3 3 3M19 3v6"/></svg>Swipe to preview<br>Tap to enter</span></div></nav><header><a href="/" aria-label="Studio entrance"><img width="44" src="/v17/mark.svg" alt=""></a><span>Studio &nbsp; / &nbsp; Listening room</span><a href="/work/">Skip to Work ↗</a></header>
 <section id="rack" hidden>
-<div id="carousel"><button id="prev" aria-label="Previous record">←</button><button id="sleeve" aria-label="Play selected record"><img id="art" draggable="false" alt=""></button><button id="next" aria-label="Next record">→</button></div>
+<div id="carousel"><button id="next" aria-label="Next record" data-dir="left" data-ink="swipe left"></button><button id="sleeve" aria-label="Play selected record"><img id="art" draggable="false" alt=""></button><button id="prev" aria-label="Previous record" data-dir="right" data-ink="swipe right"></button></div>
 <div aria-live="polite"><small id="number"></small><h1 id="track"></h1><p id="artist"></p></div>
 <button id="drop">Play record</button>
 </section>
 <div id="transport" hidden><button id="change">Change record</button><button id="mute">Mute</button><input type="range" min="0" max="100" value="68" aria-label="Volume" id="volume"></div>
-<footer><output id="message" aria-live="polite"></output><button id="go">Continue to Work ↗</button></footer>
+<div id="cue"><span class="mouse"><svg class="gesture" aria-hidden="true" viewBox="0 0 24 25"><rect x="5" y="2" width="14" height="21" rx="7"/><path class="pulse" d="M12 6v4"/></svg>Scroll down </span><span class="touch"><svg class="gesture" aria-hidden="true" viewBox="0 0 24 25"><path d="M7 22l-4-6q-1-3 2-2l3 2V7a2 2 0 014 0v6-2q3-1 4 1 5 0 4 5l-1 5"/><path class="pulse" d="M16 6l3-3 3 3M19 3v6"/></svg>Swipe up </span> to <span class="auto">play &amp; </span>continue</div><footer><output id="message" aria-live="polite"></output><button id="go">Continue to Work ↗</button></footer>
 </main><audio id="audio" preload="none"></audio><button hidden id="toggle"></button><script type="module" src="/v17/studio.js"></script></body></html>
 
