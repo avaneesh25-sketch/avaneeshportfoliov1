@@ -70,3 +70,9 @@ body:not([data-phase=browse],[data-phase=play]) #cue,[data-phase=play] .auto{dis
 #instructions{line-height:1.45;display:flow-root;font-size:clamp(12px,1.06vw,15px)}
 #cue{font-weight:500}
 @media(max-height:510px) and (orientation:landscape){#instructions{font-size:11px;margin-top:0}.identity{margin-bottom:6px}}
+
+.cinematic main,.travel main{touch-action:none}
+.chapter-next{position:fixed;bottom:max(4vh,env(safe-area-inset-bottom));right:4vw;font:13px system-ui;color:#fff4db;text-shadow:0 1px 5px #000;background:#120f0a4d;backdrop-filter:blur(5px);border:1px solid #fff2;opacity:0;pointer-events:none}
+.chapter-next.visible{opacity:.84;pointer-events:auto;animation:scene-cue 3s ease forwards}
+@keyframes scene-cue{0%{opacity:0;translate:0 5px}15%,75%{opacity:.94;translate:0}100%{opacity:.6}}
+.chapter-next.visible:hover,.chapter-next.visible:focus-visible{animation:none;opacity:1}

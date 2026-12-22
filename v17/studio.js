@@ -1,4 +1,5 @@
 import {hints,rackGestures} from './gestures.js'
+import {chapters} from './chapters.js'
 import {bindEntrance} from './entrance.js'
 import {media,quiet,release} from '/v17/media.js'
 const $=id=>document.getElementById(id)
@@ -29,6 +30,38 @@ function browse(){
  release(film);film.poster='/v17/vinyl/deck.jpg';mode('browse');choose(0)
  document.body.className='listening'
 }
+// Limit chapter skips to long room shots. Takeovers and record placement stay uninterrupted.
+function chapterControl(name){
+ const label=({direct:'typing',typing:'coffee',coffee:'the monitor','zombie-walk':'records',crt:'Play'})[name]||(/^chair/.test(name)?'typing':null)
+ if(!label)return ()=>{}
+ const button=document.createElement('button')
+ button.className='chapter-next'
+ button.innerHTML='<span class="touch">↑ Swipe up</span><span class="mouse">↓ Scroll</span> to '+label
+ stage.append(button)
+ let origin,travel=0,last=0,active=false
+ const events=new AbortController(),opts={signal:events.signal}
+ const show=()=>{active=true;button.classList.add('visible')}
+ film.addEventListener('playing',show,{...opts,once:true})
+ const forward=()=>{
+  if(!active||!cancel||film.seeking||film.currentTime<.25)return
+  active=false;film.pause();cancel()
+ }
+ button.onclick=forward
+ stage.addEventListener('pointerdown',e=>{if(e.isPrimary)origin=e.clientY},opts)
+ stage.addEventListener('pointerup',e=>{
+  if(e.isPrimary&&origin!=null&&origin-e.clientY>60)forward()
+  origin=null
+ },opts)
+ window.addEventListener('wheel',e=>{
+  if(!active||e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return
+  const now=performance.now()
+  if(now-last>160)travel=0
+  last=now;travel=Math.max(0,travel+e.deltaY*(e.deltaMode?18:1))
+  if(travel>55&&now-lastSkip>700){lastSkip=now;forward()}
+ },{...opts,passive:true})
+ return ()=>{events.abort();button.remove()}
+}
+let lastSkip=-Infinity
 function holdLastFrame(){
  if(!film.videoWidth||film.readyState<2)return ()=>{}
  const still=document.createElement('canvas')
@@ -37,14 +70,17 @@ function holdLastFrame(){
  const style=getComputedStyle(film)
  Object.assign(still.style,{position:'fixed',inset:'0',top:style.top,transform:style.transform,maskImage:style.maskImage,width:style.width,height:style.height,objectFit:style.objectFit,objectPosition:style.objectPosition,pointerEvents:'none',zIndex:'-1',background:'#100e0b'})
  film.after(still)
- return ()=>{still.animate([{opacity:1},{opacity:0}],{duration:175,fill:'forwards'});setTimeout(()=>still.remove(),195)}
+ return ()=>still.remove()
 }
 function clip(name,loop=false,start=0){
  if(quiet())return Promise.resolve()
  return new Promise(resolve=>{
-  let timer,fade=holdLastFrame()
+  let timer,fade=holdLastFrame(),finished=false
+  const jump=chapterControl(name)
   const reveal=()=>{fade?.();fade=null}
   function done(){
+   if(finished)return
+   finished=true;jump()
    clearTimeout(timer);reveal();cancel=null
    film.onended=film.onerror=film.onwaiting=film.onplaying=film.onloadedmetadata=null;msg.textContent=''
    resolve()
@@ -138,8 +174,9 @@ async function workstation(){
  mode('cinema')
  await clip('typing')
  await clip('coffee')
+ const ready=quiet()?null:prepare('work')
  await clip('monitor')
- pages('work')
+ pages('work',ready)
 }
 async function onward(){
  if(state!=='play')return
@@ -147,21 +184,44 @@ async function onward(){
  await clip('chair'+index)
  await workstation()
 }
-function pages(name){
- const id=++seq
- destination=name;mode('pages')
- document.body.className='inside'
+function light(){
+ const veil=document.createElement('div')
+ Object.assign(veil.style,{position:'fixed',inset:0,zIndex:10,pointerEvents:'none',background:'#f9f6ec'})
+ document.body.append(veil)
+ return ()=>{const fade=veil.animate([{opacity:1},{opacity:0}],{duration:420,fill:'forwards'});fade.onfinish=()=>veil.remove()}
+}
+function prepare(name){
  const child=document.createElement('iframe')
  child.title=name==='work'?'Professional portfolio':'CRT desktop'
  child.allow='autoplay; fullscreen; gamepad'
  child.style.opacity=0;child.style.pointerEvents='none'
+ child.inert=true
+ const loaded=new Promise(resolve=>child.addEventListener('load',resolve,{once:true}))
+ child.src='/'+name+'/'
+ document.body.append(child)
+ return {child,loaded}
+}
+function pages(name,pending){
+ const reveal=name==='work'&&state==='cinema'&&!quiet()?light():null
+ const id=++seq
+ destination=name;mode('pages')
+ document.body.className='inside'
+ const {child,loaded}=pending||prepare(name)
  frame=child
- child.onload=()=>{
+ loaded.then(()=>{
   if(id!==seq)return
   const win=child.contentWindow
-  if(win.location.pathname!=='/'+name+'/')return
+  if(!['/'+name+'/','/'+name].includes(win.location.pathname)){location.assign('/'+name+'/');return}
   const api=name==='work'?win.portfolioWork:win.portfolioPlay
-  if(api)api.enter()
+  if(name==='work'){
+   chapters(win)
+   if(reveal){
+    win.document.documentElement.classList.add('aw-skip-enter')
+    child.style.transition='none'
+   }
+  }
+  if(reveal)requestAnimationFrame(()=>requestAnimationFrame(reveal))
+  else if(api)api.enter()
   else win.dispatchEvent(new CustomEvent('portfolio:'+name+'-enter'))
   if(name==='play'){
    win.document.addEventListener('click',e=>{
@@ -169,11 +229,9 @@ function pages(name){
    },true)
   }
   document.title=win.document.title
-  child.style.pointerEvents='auto';child.style.opacity=1
+  child.inert=false;child.style.pointerEvents='auto';child.style.opacity=1
   setTimeout(()=>{if(id===seq){stage.hidden=true;release(film)}},420)
- }
- child.src='/'+name+'/'
- document.body.append(child)
+ })
 }
 window.addEventListener('message',async e=>{
  if(e.origin!==location.origin||!frame||e.source!==frame.contentWindow||e.data?.type!=='portfolio:return-to-room'||state!=='pages')return
@@ -181,9 +239,15 @@ window.addEventListener('message',async e=>{
   // The CRT is the end. Only an explicit power-off returns to the menu.
   location.replace('/');return
  }
+ mode('leaving')
+ if(!quiet()){
+  const fade=frame.animate([{opacity:1},{opacity:0}],{duration:210,fill:'forwards'})
+  document.body.style.background='#f9f6ec'
+  await fade.finished
+ }
  ++seq;frame.remove();frame=null;stage.hidden=false;mode('cinema')
  document.body.className='cinematic';film.removeAttribute('poster')
- await clip('crt');pages('play')
+ const next=clip('crt');film.addEventListener('playing',()=>document.body.style.removeProperty('background'),{once:true});await next;document.body.style.removeProperty('background');pages('play')
 })
 
 go.onclick=onward
