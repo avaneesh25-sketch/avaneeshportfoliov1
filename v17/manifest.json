@@ -58,23 +58,23 @@
     },
     {
       "path": "v17/media/desktop/coffee.mp4",
-      "bytes": 14137511,
+      "bytes": 12736167,
       "codec_name": "h264",
       "width": 1920,
       "height": 1080,
       "avg_frame_rate": "30/1",
-      "duration": "6.833008",
-      "nb_frames": "205"
+      "duration": "5.466667",
+      "nb_frames": "164"
     },
     {
       "path": "v17/media/desktop/crt.mp4",
-      "bytes": 23889372,
+      "bytes": 17477035,
       "codec_name": "h264",
       "width": 1920,
       "height": 1080,
       "avg_frame_rate": "30/1",
-      "duration": "14.166667",
-      "nb_frames": "425"
+      "duration": "11.133333",
+      "nb_frames": "334"
     },
     {
       "path": "v17/media/desktop/direct.mp4",
@@ -317,6 +317,16 @@
       "nb_frames": "130"
     },
     {
+      "path": "v17/media/desktop/work-return.mp4",
+      "bytes": 6113929,
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "avg_frame_rate": "30/1",
+      "duration": "2.966667",
+      "nb_frames": "89"
+    },
+    {
       "path": "v17/media/desktop/zombie-walk.mp4",
       "bytes": 12522909,
       "codec_name": "h264",
@@ -378,23 +388,23 @@
     },
     {
       "path": "v17/media/mobile/coffee.mp4",
-      "bytes": 5708005,
+      "bytes": 4814584,
       "codec_name": "h264",
       "width": 1280,
       "height": 720,
       "avg_frame_rate": "30/1",
-      "duration": "6.833008",
-      "nb_frames": "205"
+      "duration": "5.466667",
+      "nb_frames": "164"
     },
     {
       "path": "v17/media/mobile/crt.mp4",
-      "bytes": 10332825,
+      "bytes": 7374114,
       "codec_name": "h264",
       "width": 1280,
       "height": 720,
       "avg_frame_rate": "30/1",
-      "duration": "14.166667",
-      "nb_frames": "425"
+      "duration": "11.133333",
+      "nb_frames": "334"
     },
     {
       "path": "v17/media/mobile/direct.mp4",
@@ -635,6 +645,16 @@
       "avg_frame_rate": "30/1",
       "duration": "4.333333",
       "nb_frames": "130"
+    },
+    {
+      "path": "v17/media/mobile/work-return.mp4",
+      "bytes": 2780696,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "30/1",
+      "duration": "2.966667",
+      "nb_frames": "89"
     },
     {
       "path": "v17/media/mobile/zombie-walk.mp4",

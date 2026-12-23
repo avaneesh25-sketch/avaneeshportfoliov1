@@ -32,7 +32,7 @@ function browse(){
 }
 // Limit chapter skips to long room shots. Takeovers and record placement stay uninterrupted.
 function chapterControl(name){
- const label=({direct:'typing',typing:'coffee',coffee:'the monitor','zombie-walk':'records',crt:'Play'})[name]||(/^chair/.test(name)?'typing':null)
+ const label=({direct:'typing',typing:'the monitor',coffee:'the PC','zombie-walk':'records',crt:'Play'})[name]||(/^chair/.test(name)?'typing':null)
  if(!label)return ()=>{}
  const button=document.createElement('button')
  button.className='chapter-next'
@@ -89,6 +89,7 @@ function clip(name,loop=false,start=0){
   cancel=done;film.loop=loop;film.onended=done;film.onerror=()=>{console.warn('Video unavailable',name);done()};film.onwaiting=stall
   film.onplaying=()=>{clearTimeout(timer);reveal();msg.textContent='';if(loop)done()}
   film.onloadedmetadata=()=>{
+   film.playbackRate=name==='coffee' ? 0.8 : 1
    if(start)film.currentTime=start
    film.play().catch(done)
   }
@@ -173,7 +174,6 @@ async function chooseRoute(route){
 async function workstation(){
  mode('cinema')
  await clip('typing')
- await clip('coffee')
  const ready=quiet()?null:prepare('work')
  await clip('monitor')
  pages('work',ready)
@@ -247,7 +247,12 @@ window.addEventListener('message',async e=>{
  }
  ++seq;frame.remove();frame=null;stage.hidden=false;mode('cinema')
  document.body.className='cinematic';film.removeAttribute('poster')
- const next=clip('crt');film.addEventListener('playing',()=>document.body.style.removeProperty('background'),{once:true});await next;document.body.style.removeProperty('background');pages('play')
+ if(!quiet())film.addEventListener('playing',()=>document.body.style.removeProperty('background'),{once:true})
+ await clip('work-return')
+ document.body.style.removeProperty('background')
+ await clip('coffee')
+ await clip('crt')
+ pages('play')
 })
 
 go.onclick=onward
